@@ -1,0 +1,79 @@
+name: Football Odds Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: titnguyendinh3105-pixel/OddsHarvester-4.2-
+          ref: 9ce345646026a0c1f0fd2d71f4b2096c4b107aca
+          path: har-src
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install libraries
+        run: |
+          pip install ./har-src playwright==1.66.1 pytest pytest-asyncio
+          pip check
+
+      - name: Test HAR odds parser
+        working-directory: har-src
+        run: |
+          python -m pytest -q -m "not integration" \
+            tests/core/test_odds_parser.py \
+            tests/utils/test_odds_format_enum.py \
+            tests/utils/test_sport_market_constants.py
+
+      - name: Test PLAY data connection
+        run: |
+          python - <<'PY'
+          import csv
+          import io
+          from playwright.sync_api import sync_playwright
+
+          url = "https://www.football-data.co.uk/mmz4281/2526/E0.csv"
+
+          with sync_playwright() as p:
+              request = p.request.new_context()
+              try:
+                  response = request.get(url, timeout=30000)
+                  assert response.ok, response.status
+
+                  reader = csv.DictReader(
+                      io.StringIO(
+                          response.body().decode("utf-8-sig", errors="replace")
+                      )
+                  )
+
+                  required = {
+                      "HomeTeam", "AwayTeam",
+                      "B365H", "B365D", "B365A"
+                  }
+
+                  assert required.issubset(reader.fieldnames or [])
+
+                  rows = [
+                      r for r in reader
+                      if r.get("HomeTeam")
+                      and r.get("B365H")
+                  ]
+
+                  assert rows
+                  print("HISTORICAL ODDS DATA: OK")
+                  print("Records:", len(rows))
+                  print("PLAY HTTP CONNECTION: OK")
+              finally:
+                  request.dispose()
+          PY
