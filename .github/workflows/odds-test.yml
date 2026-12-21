@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: titnguyendinh3105-pixel/OddsHarvester-4.2-
-          ref: 9ce345646026a0c1f0fd2d71f4b2096c4b107aca
+          ref: 9ce345646026a0c1f0fd2d71f4b2396c4b107aca
           path: har-src
           persist-credentials: false
 
