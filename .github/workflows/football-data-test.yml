@@ -1,0 +1,114 @@
+name: Football Data Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: titnguyendinh3105-pixel/football.json
+          ref: 254520874b77d916d77ce64888e7889963b4efc6
+          path: football-source
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate football data
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from datetime import datetime, timezone
+
+          leagues = {
+              "en.1": "Premier League",
+              "es.1": "La Liga",
+              "de.1": "Bundesliga",
+              "it.1": "Serie A",
+              "fr.1": "Ligue 1",
+              "nl.1": "Eredivisie",
+              "pt.1": "Primeira Liga",
+              "tr.1": "Super Lig"
+          }
+
+          root = Path("football-source/2026-27")
+          out = Path("football-data")
+          out.mkdir(exist_ok=True)
+
+          report = {}
+
+          for code, league in leagues.items():
+              path = root / f"{code}.json"
+
+              if not path.exists():
+                  report[league] = {
+                      "status": "MISSING_SOURCE"
+                  }
+                  continue
+
+              data = json.loads(
+                  path.read_text(encoding="utf-8")
+              )
+
+              matches = data["matches"]
+              assert matches
+
+              for m in matches:
+                  assert m.get("team1")
+                  assert m.get("team2")
+                  assert m.get("date")
+                  assert m["team1"] != m["team2"]
+
+              finished = [
+                  m for m in matches
+                  if len((m.get("score") or {}).get("ft") or []) == 2
+              ]
+
+              report[league] = {
+                  "status": "OK",
+                  "matches": len(matches),
+                  "finished": len(finished),
+                  "last_result": max(
+                      (m["date"] for m in finished),
+                      default=None
+                  )
+              }
+
+              (out / f"{code}.json").write_text(
+                  json.dumps(data, ensure_ascii=False),
+                  encoding="utf-8"
+              )
+
+          summary = {
+              "collected_at": datetime.now(
+                  timezone.utc
+              ).isoformat(),
+              "season": "2026-27",
+              "source": "football.json",
+              "leagues": report
+          }
+
+          (out / "summary.json").write_text(
+              json.dumps(summary, indent=2)
+          )
+
+          print(json.dumps(summary, indent=2))
+          print("FOOTBALL DATA TEST: COMPLETE")
+          PY
+
+      - name: Save football data
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-data
+          path: football-data/
+          retention-days: 7
