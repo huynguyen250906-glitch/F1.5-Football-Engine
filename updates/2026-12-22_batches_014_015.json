@@ -1,0 +1,221 @@
+{
+  "version": "F1.5",
+  "update_date_ict": "2026-12-22",
+  "scope": "Two matches kicked off 2026-12-22 03:00 ICT; Batch 014/015 only",
+  "record_type": "postmatch_audit",
+  "original_history": "history_012_015.json",
+  "method": "Keep original locked decisions, deduplicate the repeated Chelsea snapshot, record secondary outcomes separately. No retroactive grade, no model/weight change.",
+  "matches": [
+    {
+      "match_key": "2026-12-21_Chelsea_AstonVilla",
+      "kickoff_ict": "2026-12-22T03:00:00+07:00",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "ft": [
+        0,
+        2
+      ],
+      "ht": [
+        0,
+        2
+      ],
+      "stats": {
+        "xg": [
+          1.12,
+          1.56
+        ],
+        "shots": [
+          19,
+          8
+        ],
+        "shots_on_target": [
+          5,
+          3
+        ],
+        "possession_pct": [
+          68,
+          32
+        ],
+        "corners": [
+          8,
+          0
+        ],
+        "yellow_cards_provider_reported": [
+          2,
+          3
+        ],
+        "red_cards": [
+          0,
+          1
+        ],
+        "cards_note": "Provider yellow-card totals and incident lists use different counting conventions. No card selection locked; no settlement assigned."
+      },
+      "locked_primary": {
+        "batch": "014",
+        "id": "01",
+        "market": "goals_handicap",
+        "side": "away",
+        "line": 0.5,
+        "odds_hk": 0.84,
+        "grade": null,
+        "settlement": "W",
+        "count_once": true
+      },
+      "duplicate_snapshot": {
+        "batch": "015",
+        "id": "01",
+        "market": "goals_handicap",
+        "side": "away",
+        "line": 0.5,
+        "odds_hk": 0.9,
+        "grade": "U",
+        "settlement": "W",
+        "count_once": false
+      },
+      "secondary": {
+        "market": "goals_total",
+        "side": "over",
+        "line": 3,
+        "settlement": "L",
+        "count_in_primary": false
+      },
+      "prior_baseline": {
+        "goals_expected": [
+          1.645,
+          1.78
+        ],
+        "corners_expected": [
+          5.75,
+          4.25
+        ],
+        "status": "Previously reported untrained baseline"
+      },
+      "postmortem": [
+        "Villa scored both goals before halftime. Chelsea had two disallowed goals; Villa lost a player to a second booking.",
+        "Chelsea had more shots and possession, Villa higher xG. Main directional selection correct but total-goals secondary incorrect.",
+        "Corner differential was 8, versus prior baseline 1.5. Game state and numerical advantage need event-conditioned testing, not a causal inference from this match."
+      ],
+      "sources": [
+        "https://www.chelseafc.com/en/news/article/match-report-chelsea-0-2-aston-villa",
+        "https://www.skysports.com/football/chelsea-vs-aston-villa/report/559598",
+        "https://www.fotmob.com/en-GB/matches/chelsea-vs-aston-villa/2w6q11"
+      ]
+    },
+    {
+      "match_key": "2026-12-21_AthleticClub_RealBetis",
+      "kickoff_ict": "2026-12-22T03:00:00+07:00",
+      "home": "Athletic Bilbao",
+      "away": "Real Betis",
+      "ft": [
+        2,
+        1
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "stats": {
+        "xg": [
+          2.23,
+          1.83
+        ],
+        "shots": [
+          18,
+          11
+        ],
+        "shots_on_target": [
+          4,
+          4
+        ],
+        "possession_pct": [
+          48.2,
+          51.8
+        ],
+        "corners": [
+          5,
+          3
+        ],
+        "yellow_cards_provider_reported": [
+          1,
+          3
+        ],
+        "red_cards": [
+          1,
+          0
+        ]
+      },
+      "locked_primary": {
+        "batch": "015",
+        "id": "02",
+        "market": "goals_handicap",
+        "side": "home",
+        "line": -0.5,
+        "odds_hk": 0.97,
+        "grade": "U",
+        "settlement": "W",
+        "count_once": true
+      },
+      "secondary": {
+        "market": "corners_handicap",
+        "side": "home",
+        "line": -1.75,
+        "odds_hk": 0.92,
+        "settlement": "HW",
+        "count_in_primary": false
+      },
+      "prior_baseline": {
+        "goals_expected": [
+          1.78,
+          1.115
+        ],
+        "corners_expected": [
+          6.75,
+          3.95
+        ],
+        "status": "Previously reported untrained baseline"
+      },
+      "postmortem": [
+        "Athletic trailed at halftime and had a player sent off; recovered to win, later played with nine after injury.",
+        "The prior expected goal direction was correct, but actual chance quality for Betis exceeded the baseline.",
+        "Corner handicap secondary half-win; total corner baseline overestimated actual count by 2.7."
+      ],
+      "sources": [
+        "https://iaas-public-front-pro.laliga.com/en-US/match/temporada-2026-2027-laliga-ea-sports-athletic-club-real-betis-17",
+        "https://www.athletic-club.eus/en/teams/athletic-club/2026-27/liga/matches/athletic-club-vs-real-betis/1_8588/chronicle/",
+        "https://www.skysports.com/football/athletic-club-vs-real-betis/7667155545462675232",
+        "https://www.fotmob.com/en-GB/matches/athletic-club-vs-real-betis/2d7p20"
+      ]
+    }
+  ],
+  "summary": {
+    "unique_primary": 2,
+    "full_wins": 2,
+    "half_wins": 0,
+    "pushes": 0,
+    "half_losses": 0,
+    "full_losses": 0,
+    "groups": 0,
+    "reported_prior_positive": 26,
+    "reported_prior_valid": 48,
+    "provisional_cumulative_positive": 28,
+    "provisional_cumulative_valid": 50,
+    "provisional_cumulative_pct": 56,
+    "reported_groups_unchanged": {
+      "positive": 4,
+      "valid": 11
+    },
+    "cumulative_status": "Arithmetic continuation of previous reported counts only; older disputed data and historical totals are not independently audited.",
+    "new_100_match_phase": {
+      "new_match_count": 1,
+      "settled_count": 1,
+      "notes": "Athletic only; Chelsea original Batch 014 predates new phase."
+    }
+  },
+  "limitations": [
+    "Historical locked records preserved; this update independently verifies these two FT results only.",
+    "No complete HAR/PLAY live odds validation or full pre-match XI pipeline for these predictions.",
+    "No calibrated probabilities; grade U retained for Batch 015.",
+    "Card counting not independently reconciled.",
+    "No training, weight changes or Odds API use."
+  ]
+}
