@@ -69,10 +69,23 @@ jobs:
                   assert m.get("date")
                   assert m["team1"] != m["team2"]
 
-              finished = [
+                            finished = [
                   m for m in matches
-                  if len((m.get("score") or {}).get("ft") or []) == 2
+                  if isinstance(m.get("score"), dict)
+                  and isinstance(m["score"].get("ft"), list)
+                  and len(m["score"]["ft"]) == 2
+                  and all(
+                      type(v) is int and v >= 0
+                      for v in m["score"]["ft"]
+                  )
               ]
+
+              unverified = [
+                  m for m in matches
+                  if isinstance(m.get("score"), list)
+              ]
+
+              print(league, "Unverified scores:", len(unverified))
 
               report[league] = {
                   "status": "OK",
