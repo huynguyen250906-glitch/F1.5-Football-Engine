@@ -1,0 +1,130 @@
+name: Football Snapshot Archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      fixtures_run:
+        description: Fixtures workflow run ID
+        required: true
+        default: '51036110393'
+      lineup_run:
+        description: Lineup workflow run ID
+        required: true
+        default: '51037720167'
+      database_run:
+        description: Database workflow run ID
+        required: true
+        default: '51038851445'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: football-snapshot-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FIXTURES_RUN: ${{ inputs.fixtures_run }}
+      LINEUP_RUN: ${{ inputs.lineup_run }}
+      DATABASE_RUN: ${{ inputs.database_run }}
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: football-data
+          run-id: ${{ inputs.fixtures_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: incoming/fixtures
+      - uses: actions/download-artifact@v4
+        with:
+          name: football-lineups
+          run-id: ${{ inputs.lineup_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: incoming/lineups
+      - uses: actions/download-artifact@v4
+        with:
+          name: football-database
+          run-id: ${{ inputs.database_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: incoming/database
+
+      - name: Verify and archive JSON
+        run: |
+          python - <<'PY'
+          import os, json, hashlib
+          from pathlib import Path
+
+          assert os.environ.get('GITHUB_REF') == 'refs/heads/main'
+          f, l, d = [os.environ[k] for k in
+                     ('FIXTURES_RUN', 'LINEUP_RUN', 'DATABASE_RUN')]
+          assert all(x.isascii() and x.isdigit() for x in (f, l, d))
+          root = Path('incoming')
+          report = json.loads((root / 'database/validation.json').read_bytes())
+          assert report['fixture_run_id'] == int(f)
+          assert report['lineup_run_id'] == int(l)
+
+          files = {}
+          n = ft = u = 0
+          for p in sorted((root / 'fixtures').glob('*.json')):
+              raw = p.read_bytes()
+              files['fixtures/' + p.name] = raw
+              if p.name == 'summary.json':
+                  continue
+              for m in json.loads(raw)['matches']:
+                  n += 1
+                  s = m.get('score')
+                  v = s.get('ft') if isinstance(s, dict) else None
+                  valid = (isinstance(v, list) and len(v) == 2
+                           and all(type(x) is int and x >= 0 for x in v))
+                  ft += int(valid)
+                  u += int(s is not None and not valid)
+
+          assert n > 0 and 'fixtures/summary.json' in files
+          assert (n, ft, u) == (report['fixtures'], report['ft_format_ok'],
+                               report['unverified_scores'])
+          xi = (root / 'lineups/lineups.json').read_bytes()
+          teams = json.loads(xi)['teams']
+          assert len(teams) == 2
+          assert all(len(t['starting_xi']) == 11 for t in teams)
+          assert sum(len(t['starting_xi']) for t in teams) == report['historical_xi_players']
+          files['lineups.json'] = xi
+          files['validation.json'] = (root / 'database/validation.json').read_bytes()
+
+          manifest = {
+              'fixture_run': f, 'lineup_run': l, 'database_run': d,
+              'scope': 'historical research snapshot',
+              'files': {k: hashlib.sha256(v).hexdigest() for k, v in files.items()}
+          }
+          files['manifest.json'] = json.dumps(manifest, indent=2).encode('utf-8')
+          out = Path('data/snapshots') / f'{f}-{l}-{d}'
+          for name, raw in files.items():
+              p = out / name
+              if p.exists():
+                  assert p.read_bytes() == raw, f'Snapshot conflict: {p}'
+              else:
+                  p.parent.mkdir(parents=True, exist_ok=True)
+                  p.write_bytes(raw)
+          print('SNAPSHOT VERIFIED:', out)
+          print('Fixtures:', n, 'FT format OK:', ft, 'Unverified:', u)
+          PY
+
+      - name: Commit snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/snapshots/
+          if git diff --cached --quiet; then
+            echo 'Snapshot already archived'
+          else
+            git commit -m 'Archive verified football data snapshot'
+            git push origin HEAD:main
+          fi
