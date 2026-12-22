@@ -1,0 +1,107 @@
+name: Football Lineup Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test lineup data
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.request import urlopen
+          from datetime import datetime, timezone
+
+          base = (
+              "https://raw.githubusercontent.com/"
+              "titnguyendinh3105-pixel/open-data/"
+              "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/"
+          )
+
+          match_id = 3895292
+
+          def fetch(path):
+              with urlopen(base + path, timeout=30) as response:
+                  return json.load(response)
+
+          matches = fetch("matches/9/281.json")
+          match = next(
+              m for m in matches
+              if m["match_id"] == match_id
+          )
+
+          lineups = fetch(f"lineups/{match_id}.json")
+          assert len(lineups) == 2
+
+          result = {
+              "source": "StatsBomb Open Data",
+              "match_id": match_id,
+              "match_date": match["match_date"],
+              "data_type": "historical",
+              "collected_at": datetime.now(
+                  timezone.utc
+              ).isoformat(),
+              "teams": []
+          }
+
+          for team in lineups:
+              starters = []
+
+              for player in team["lineup"]:
+                  positions = [
+                      p for p in player.get("positions", [])
+                      if p.get("start_reason") == "Starting XI"
+                  ]
+
+                  if positions:
+                      starters.append({
+                          "player_id": player["player_id"],
+                          "name": player["player_name"],
+                          "number": player["jersey_number"],
+                          "position": positions[0]["position"]
+                      })
+
+              assert len(starters) == 11
+              assert len({
+                  p["player_id"] for p in starters
+              }) == 11
+
+              result["teams"].append({
+                  "team_id": team["team_id"],
+                  "team_name": team["team_name"],
+                  "squad_size": len(team["lineup"]),
+                  "starting_xi": starters
+              })
+
+              print(team["team_name"], "XI: OK")
+
+          out = Path("lineup-data")
+          out.mkdir(exist_ok=True)
+
+          (out / "lineups.json").write_text(
+              json.dumps(result, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+
+          print(json.dumps(result, ensure_ascii=False, indent=2))
+          print("LINEUP TEST: OK")
+          PY
+
+      - name: Save lineup data
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-lineups
+          path: lineup-data/
+          retention-days: 7
