@@ -1,0 +1,49 @@
+{
+  "system": "F1.5",
+  "archive_scope": "Recovered specification and available prediction history, not complete raw archive",
+  "created_date": "2026-12-22",
+  "files": [
+    {
+      "name": "F1.5_Batch_011_pre_match.json",
+      "sha256": "4d745f2ff0f092f10eafee19f444e64a13a6d9c8fe2f227b2a88471b1c9892ec",
+      "bytes": 47555
+    },
+    {
+      "name": "F1.5_UPDATE_011.json",
+      "sha256": "45b129119cda1f107c21f7aaf8615904ec624af6a9e3f84c1d9672ad19f79b3e",
+      "bytes": 6124
+    },
+    {
+      "name": "MASTER.md",
+      "sha256": "271acb90ac73262964f74a2ba1acf092555a869aacf52316120357734972610b",
+      "bytes": 17963
+    },
+    {
+      "name": "history_008_010.json",
+      "sha256": "a029946a47b01a3fb4458b07678f3878b3e89917d5b98c6f20695b0d2f9cad6e",
+      "bytes": 7467
+    },
+    {
+      "name": "history_012_015.json",
+      "sha256": "691510a7c15b0f6685cec0cb42492ba2a915cf4301263d2ff6d1f065dcfd3230",
+      "bytes": 10295
+    },
+    {
+      "name": "history_state_010.json",
+      "sha256": "2afd9339b5519f98f07cd6091cf601136ab6b4ff555a75cace3632ab6c78a359",
+      "bytes": 3964
+    }
+  ],
+  "exclusions": [
+    "raw Odds API exports",
+    "original unfiltered transcript and images",
+    "credentials",
+    "basketball data",
+    "unavailable detailed batches 001-007"
+  ],
+  "limitations": [
+    "Historical records have not been independently verified in this step",
+    "No live odds or current XI collection established",
+    "No trained model"
+  ]
+}

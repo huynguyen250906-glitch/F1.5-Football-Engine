@@ -1,0 +1,250 @@
+{
+  "version": "F1.5",
+  "batch": 11,
+  "audit_date_ict": "2026-12-20",
+  "source_pre_match": "F1.5_Batch_011_pre_match.json",
+  "source_sha256": "4d745f2ff0f092f10eafee19f444e64a13a6d9c8fe2f227b2a88471b1c9892ec",
+  "rows": [
+    {
+      "id": "011-01",
+      "prediction": "Newcastle +0.5 bàn",
+      "metric": "goals",
+      "home_away": [
+        1,
+        4
+      ],
+      "status": "W",
+      "evidence_origin": "previous UPDATE 011; not independently rechecked in this turn"
+    },
+    {
+      "id": "011-02",
+      "prediction": "Coventry +1.25 bàn",
+      "metric": "goals",
+      "home_away": [
+        1,
+        1
+      ],
+      "status": "W",
+      "evidence_origin": "previous UPDATE 011; not independently rechecked in this turn"
+    },
+    {
+      "id": "011-03",
+      "prediction": "Tài 2.25 bàn",
+      "metric": "goals",
+      "home_away": [
+        3,
+        0
+      ],
+      "status": "W",
+      "evidence_origin": "previous UPDATE 011; not independently rechecked in this turn"
+    },
+    {
+      "id": "011-04",
+      "prediction": "Hull City +2 bàn",
+      "metric": "goals",
+      "home_away": [
+        2,
+        1
+      ],
+      "status": "W",
+      "evidence_origin": "previous UPDATE 011; not independently rechecked in this turn"
+    },
+    {
+      "id": "011-05",
+      "prediction": "Racing Santander +1.25 bàn",
+      "metric": "goals",
+      "home_away": [
+        4,
+        0
+      ],
+      "status": "L",
+      "evidence_origin": "previous UPDATE 011; not independently rechecked in this turn"
+    },
+    {
+      "id": "011-06",
+      "prediction": "Espanyol +0.25 bàn",
+      "metric": "goals",
+      "home_away": [
+        0,
+        2
+      ],
+      "status": "W",
+      "evidence_origin": "FT newly verified",
+      "sources": [
+        "https://cadenaser.com/nacional/2026/12/19/valencia-cf-0-2-rcd-espanyol-resumen-resultado-y-goles-del-partido-de-la-jornada-17-de-laliga-ea-sports-cadena-ser/",
+        "https://as.com/futbol/primera/sarabia-da-un-repaso-en-mestalla-f202612-n/"
+      ]
+    },
+    {
+      "id": "011-07",
+      "prediction": "Hamburger SV +2 góc",
+      "metric": "corners",
+      "home_away": [
+        6,
+        5
+      ],
+      "status": "W",
+      "evidence_origin": "previous UPDATE 011; not independently rechecked in this turn"
+    },
+    {
+      "id": "011-08",
+      "prediction": "Xỉu 3.5 thẻ vàng",
+      "metric": "yellow_cards",
+      "home_away": [
+        2,
+        2
+      ],
+      "status": "PENDING_RULE",
+      "evidence_origin": "secondary event feed; no bookmaker rule supplied",
+      "sources": [
+        "https://www.reddit.com/r/de_sport/comments/1ynwsk4/match_thread_fc_augsburg_vs_paderborn_bundesliga/"
+      ],
+      "actual_total_raw": 4,
+      "previous_research_convention": {
+        "eligible_total": 3,
+        "status": "W",
+        "note": "excludes second yellow to substituted player; not verified bookmaker rule"
+      },
+      "alternate_count_all_four": "L"
+    },
+    {
+      "id": "011-09",
+      "prediction": "Tài 10.5 góc",
+      "metric": "corners",
+      "home_away": [
+        6,
+        5
+      ],
+      "status": "W",
+      "evidence_origin": "previous UPDATE 011; not independently rechecked in this turn"
+    },
+    {
+      "id": "011-10",
+      "prediction": "Köln +0.5 bàn",
+      "metric": "goals",
+      "home_away": [
+        2,
+        2
+      ],
+      "status": "W",
+      "evidence_origin": "previous UPDATE 011; not independently rechecked in this turn"
+    },
+    {
+      "id": "011-11",
+      "prediction": "Tài 2.5 bàn",
+      "metric": "goals",
+      "home_away": [
+        4,
+        1
+      ],
+      "status": "W",
+      "evidence_origin": "previous UPDATE 011; not independently rechecked in this turn"
+    }
+  ],
+  "triples": [
+    {
+      "id": "A",
+      "legs": [
+        "011-04",
+        "011-06",
+        "011-07"
+      ],
+      "leg_states": [
+        "W",
+        "W",
+        "W"
+      ],
+      "status": "W"
+    },
+    {
+      "id": "B",
+      "legs": [
+        "011-02",
+        "011-09",
+        "011-10"
+      ],
+      "leg_states": [
+        "W",
+        "W",
+        "W"
+      ],
+      "status": "W"
+    },
+    {
+      "id": "C",
+      "legs": [
+        "011-01",
+        "011-05",
+        "011-11"
+      ],
+      "leg_states": [
+        "W",
+        "L",
+        "W"
+      ],
+      "status": "L"
+    }
+  ],
+  "batch_confirmed": {
+    "positive": 9,
+    "loss": 1,
+    "unresolved_rule": 1,
+    "settled_total": 10,
+    "positive_triples": 2,
+    "total_triples": 3
+  },
+  "cumulative_confirmed": {
+    "positive": 20,
+    "valid_settled_total": 33,
+    "all_outputs": 35,
+    "invalid_prior": 1,
+    "unresolved_rule": 1,
+    "positive_triples": 3,
+    "valid_triples": 8
+  },
+  "scenarios": {
+    "previous_research_rule": {
+      "batch_positive": 10,
+      "batch_total": 11,
+      "cumulative_positive": 21,
+      "cumulative_total": 34
+    },
+    "all_four_yellows_count": {
+      "batch_positive": 9,
+      "batch_total": 11,
+      "cumulative_positive": 20,
+      "cumulative_total": 34
+    }
+  },
+  "repository_audit": {
+    "accessible_repositories": [
+      "nba_api",
+      "pbpstats",
+      "duckdb",
+      "pandera",
+      "scikit-learn",
+      "soccerdata",
+      "open-data",
+      "statsbombpy",
+      "football.json",
+      "penaltyblog"
+    ],
+    "football_json_latest_completed_date": "2026-09-20",
+    "football_json_scored_matches": {
+      "en.1": 45,
+      "de.1": 33,
+      "es.1": 64,
+      "it.1": 50
+    },
+    "statsbomb_2026_27_entries": 0,
+    "local_runtime_integration_verified": false
+  },
+  "method_changes": {
+    "F00": "record yellow card event identity, recipient role, second yellow, market rules, and unresolved status separately",
+    "F01_F04_F08": "test opponent-strength adjustment and asymmetric score scenarios without fitting to a single result",
+    "F10_F12": "compare locked selection and all predictions on separate held-out batches; separate uncertain settlements",
+    "F11": "no numeric weight update without sufficient out-of-sample evidence"
+  },
+  "next_batch": 12,
+  "money_tracking": false
+}

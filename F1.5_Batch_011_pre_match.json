@@ -1,0 +1,2104 @@
+{
+  "version": "F1.5",
+  "batch": 11,
+  "date": "2026-12-19",
+  "research_cutoff_ict": "2026-12-19T19:02:08+07:00",
+  "purpose": "paper_forecast_and_audit",
+  "previous_state": {
+    "valid_positive": 11,
+    "valid_total": 23,
+    "all_outputs": 24,
+    "valid_positive_triples": 1,
+    "valid_triples": 5
+  },
+  "limitations": [
+    "Baseline xG arithmetic means and independent Poisson assumptions not trained or calibrated",
+    "No verified O2; O1 user input timestamp unspecified",
+    "Official XI verified for Brentford–Newcastle only",
+    "No runtime integration of user's GitHub repositories verified; GitHub source files and data inspected only",
+    "Incomplete lineup, injuries, travel, pitch, weather, opponent strength adjustment and minute-level yellow cards/corners"
+  ],
+  "records": [
+    {
+      "id": "011-01",
+      "home": "Brentford",
+      "away": "Newcastle",
+      "kickoff_ict": "2026-12-19T19:30:00+07:00",
+      "odds_O1": {
+        "goals": {
+          "total": {
+            "line": 3,
+            "over_hk": 1.04,
+            "under_hk": 0.92
+          },
+          "handicap": {
+            "home_line": -0.5,
+            "away_line": 0.5,
+            "home_hk": 1.07,
+            "away_hk": 0.89
+          }
+        }
+      },
+      "odds_O2": null,
+      "last5_xg_xga_home_team": [
+        [
+          2.81,
+          0.25
+        ],
+        [
+          2.36,
+          2.47
+        ],
+        [
+          1.41,
+          2.9
+        ],
+        [
+          2.22,
+          2.37
+        ],
+        [
+          1.85,
+          2.16
+        ]
+      ],
+      "last5_xg_xga_away_team": [
+        [
+          1.77,
+          1.5
+        ],
+        [
+          1,
+          1.73
+        ],
+        [
+          1.97,
+          1.4
+        ],
+        [
+          1.28,
+          1.02
+        ],
+        [
+          1.13,
+          0.78
+        ]
+      ],
+      "mean_last5_home_team": [
+        2.13,
+        2.0300000000000002
+      ],
+      "mean_last5_away_team": [
+        1.4300000000000002,
+        1.286
+      ],
+      "venue_xg_xga_home": [
+        1.95,
+        1.39
+      ],
+      "venue_xg_xga_away": [
+        1.1,
+        1.36
+      ],
+      "baseline_lambda_home": 1.6815,
+      "baseline_lambda_away": 1.4875,
+      "goal_baseline_options": [
+        {
+          "side": "over",
+          "line": 3,
+          "hk": 1.04,
+          "p_settlement_uncalibrated": {
+            "1": 0.390573,
+            "0.5": 0.0,
+            "0": 0.223016,
+            "-0.5": 0.0,
+            "-1": 0.386411
+          },
+          "model_ev_uncalibrated": 0.019785,
+          "venue_only_ev": -0.102372,
+          "recent_only_ev": 0.135461
+        },
+        {
+          "side": "under",
+          "line": 3,
+          "hk": 0.92,
+          "p_settlement_uncalibrated": {
+            "1": 0.386411,
+            "0.5": 0.0,
+            "0": 0.223016,
+            "-0.5": 0.0,
+            "-1": 0.390573
+          },
+          "model_ev_uncalibrated": -0.035075,
+          "venue_only_ev": 0.07991,
+          "recent_only_ev": -0.144062
+        },
+        {
+          "side": "home",
+          "line": -0.5,
+          "hk": 1.07,
+          "p_settlement_uncalibrated": {
+            "1": 0.424361,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.575639
+          },
+          "model_ev_uncalibrated": -0.121574,
+          "venue_only_ev": -0.027289,
+          "recent_only_ev": -0.20731
+        },
+        {
+          "side": "away",
+          "line": 0.5,
+          "hk": 0.89,
+          "p_settlement_uncalibrated": {
+            "1": 0.575639,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.424361
+          },
+          "model_ev_uncalibrated": 0.087959,
+          "venue_only_ev": 0.001873,
+          "recent_only_ev": 0.16624
+        }
+      ],
+      "prediction": {
+        "label": "Newcastle +0.5 bàn",
+        "market": "goals_handicap",
+        "side": "away",
+        "line": 0.5,
+        "hk_odds": 0.89,
+        "decimal_odds": 1.89,
+        "evidence_grade": "B",
+        "reason_and_risk": "XG gần đây Newcastle thấp hơn nhưng Brentford xGA cao; sân nhà Brentford mạnh.",
+        "triple_id": "C",
+        "settlement": "PENDING"
+      },
+      "xi_status": "confirmed",
+      "stat_sources": [
+        "https://scoutspecialist.com/en/premier-league/brentford",
+        "https://scoutspecialist.com/en/premier-league/newcastle"
+      ]
+    },
+    {
+      "id": "011-02",
+      "home": "Bournemouth",
+      "away": "Coventry",
+      "kickoff_ict": "2026-12-19T22:00:00+07:00",
+      "odds_O1": {
+        "goals": {
+          "total": {
+            "line": 3,
+            "over_hk": 0.92,
+            "under_hk": 1.04
+          },
+          "handicap": {
+            "home_line": -1.25,
+            "away_line": 1.25,
+            "home_hk": 0.93,
+            "away_hk": 1.03
+          }
+        }
+      },
+      "odds_O2": null,
+      "last5_xg_xga_home_team": [
+        [
+          2.92,
+          2.09
+        ],
+        [
+          1.85,
+          1.6
+        ],
+        [
+          1.46,
+          1.2
+        ],
+        [
+          1.46,
+          0.82
+        ],
+        [
+          1.72,
+          3.71
+        ]
+      ],
+      "last5_xg_xga_away_team": [
+        [
+          2.14,
+          1.8
+        ],
+        [
+          0.59,
+          2.85
+        ],
+        [
+          2.21,
+          1.15
+        ],
+        [
+          1.18,
+          2.21
+        ],
+        [
+          0.87,
+          3.3
+        ]
+      ],
+      "mean_last5_home_team": [
+        1.8820000000000001,
+        1.884
+      ],
+      "mean_last5_away_team": [
+        1.398,
+        2.2620000000000005
+      ],
+      "venue_xg_xga_home": [
+        2.01,
+        1.11
+      ],
+      "venue_xg_xga_away": [
+        0.86,
+        1.78
+      ],
+      "baseline_lambda_home": 1.9835,
+      "baseline_lambda_away": 1.313,
+      "goal_baseline_options": [
+        {
+          "side": "over",
+          "line": 3,
+          "hk": 0.92,
+          "p_settlement_uncalibrated": {
+            "1": 0.418888,
+            "0.5": 0.0,
+            "0": 0.220982,
+            "-0.5": 0.0,
+            "-1": 0.36013
+          },
+          "model_ev_uncalibrated": 0.025248,
+          "venue_only_ev": -0.150772,
+          "recent_only_ev": 0.184633
+        },
+        {
+          "side": "under",
+          "line": 3,
+          "hk": 1.04,
+          "p_settlement_uncalibrated": {
+            "1": 0.36013,
+            "0.5": 0.0,
+            "0": 0.220982,
+            "-0.5": 0.0,
+            "-1": 0.418888
+          },
+          "model_ev_uncalibrated": -0.044353,
+          "venue_only_ev": 0.142724,
+          "recent_only_ev": -0.213988
+        },
+        {
+          "side": "home",
+          "line": -1.25,
+          "hk": 0.93,
+          "p_settlement_uncalibrated": {
+            "1": 0.309419,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.220793,
+            "-1": 0.469788
+          },
+          "model_ev_uncalibrated": -0.292425,
+          "venue_only_ev": -0.213704,
+          "recent_only_ev": -0.362084
+        },
+        {
+          "side": "away",
+          "line": 1.25,
+          "hk": 1.03,
+          "p_settlement_uncalibrated": {
+            "1": 0.469788,
+            "0.5": 0.220793,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.309419
+          },
+          "model_ev_uncalibrated": 0.288171,
+          "venue_only_ev": 0.205601,
+          "recent_only_ev": 0.361231
+        }
+      ],
+      "prediction": {
+        "label": "Coventry +1.25 bàn",
+        "market": "goals_handicap",
+        "side": "away",
+        "line": 1.25,
+        "hk_odds": 1.03,
+        "decimal_odds": 2.03,
+        "evidence_grade": "B",
+        "reason_and_risk": "Mức chấp sâu so với xG; Coventry sân khách kém, nguy cơ thua đậm.",
+        "triple_id": "B",
+        "settlement": "PENDING"
+      },
+      "xi_status": "not_verified",
+      "stat_sources": [
+        "https://scoutspecialist.com/en/premier-league/bournemouth",
+        "https://scoutspecialist.com/en/premier-league/coventry"
+      ]
+    },
+    {
+      "id": "011-03",
+      "home": "Leeds",
+      "away": "Fulham",
+      "kickoff_ict": "2026-12-19T22:00:00+07:00",
+      "odds_O1": {
+        "goals": {
+          "total": {
+            "line": 2.25,
+            "over_hk": 0.87,
+            "under_hk": 1.09
+          },
+          "handicap": {
+            "home_line": -0.5,
+            "away_line": 0.5,
+            "home_hk": 0.92,
+            "away_hk": 1.04
+          }
+        }
+      },
+      "odds_O2": null,
+      "last5_xg_xga_home_team": [
+        [
+          2.79,
+          0.68
+        ],
+        [
+          2.85,
+          0.59
+        ],
+        [
+          0.49,
+          1.03
+        ],
+        [
+          1.14,
+          0.44
+        ],
+        [
+          1.16,
+          2.4
+        ]
+      ],
+      "last5_xg_xga_away_team": [
+        [
+          0.79,
+          1.96
+        ],
+        [
+          1.6,
+          1.85
+        ],
+        [
+          0.85,
+          0.49
+        ],
+        [
+          1.63,
+          2.57
+        ],
+        [
+          2.16,
+          1.85
+        ]
+      ],
+      "mean_last5_home_team": [
+        1.686,
+        1.028
+      ],
+      "mean_last5_away_team": [
+        1.4060000000000001,
+        1.7439999999999998
+      ],
+      "venue_xg_xga_home": [
+        1.77,
+        0.91
+      ],
+      "venue_xg_xga_away": [
+        1.19,
+        1.48
+      ],
+      "baseline_lambda_home": 1.67,
+      "baseline_lambda_away": 1.1335,
+      "goal_baseline_options": [
+        {
+          "side": "over",
+          "line": 2.25,
+          "hk": 0.87,
+          "p_settlement_uncalibrated": {
+            "1": 0.53138,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.238137,
+            "-1": 0.230483
+          },
+          "model_ev_uncalibrated": 0.112749,
+          "venue_only_ev": 0.058701,
+          "recent_only_ev": 0.164354
+        },
+        {
+          "side": "under",
+          "line": 2.25,
+          "hk": 1.09,
+          "p_settlement_uncalibrated": {
+            "1": 0.230483,
+            "0.5": 0.238137,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.53138
+          },
+          "model_ev_uncalibrated": -0.150369,
+          "venue_only_ev": -0.089846,
+          "recent_only_ev": -0.208171
+        },
+        {
+          "side": "home",
+          "line": -0.5,
+          "hk": 0.92,
+          "p_settlement_uncalibrated": {
+            "1": 0.49895,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.50105
+          },
+          "model_ev_uncalibrated": -0.042016,
+          "venue_only_ev": -0.025392,
+          "recent_only_ev": -0.058038
+        },
+        {
+          "side": "away",
+          "line": 0.5,
+          "hk": 1.04,
+          "p_settlement_uncalibrated": {
+            "1": 0.50105,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.49895
+          },
+          "model_ev_uncalibrated": 0.022142,
+          "venue_only_ev": 0.004479,
+          "recent_only_ev": 0.039165
+        }
+      ],
+      "prediction": {
+        "label": "Tài 2.25 bàn",
+        "market": "goals_total",
+        "side": "over",
+        "line": 2.25,
+        "hk_odds": 0.87,
+        "decimal_odds": 1.87,
+        "evidence_grade": "C",
+        "reason_and_risk": "Baseline 2.80, nhưng Fulham ít bàn sân khách và Leeds thiếu nhân sự tấn công.",
+        "triple_id": null,
+        "settlement": "PENDING"
+      },
+      "xi_status": "not_verified",
+      "stat_sources": [
+        "https://scoutspecialist.com/en/premier-league/leeds",
+        "https://scoutspecialist.com/en/premier-league/fulham"
+      ]
+    },
+    {
+      "id": "011-04",
+      "home": "Man City",
+      "away": "Hull",
+      "kickoff_ict": "2026-12-19T22:00:00+07:00",
+      "odds_O1": {
+        "goals": {
+          "total": {
+            "line": 3.25,
+            "over_hk": 0.96,
+            "under_hk": 0.99
+          },
+          "handicap": {
+            "home_line": -2,
+            "away_line": 2,
+            "home_hk": 1.13,
+            "away_hk": 0.84
+          }
+        }
+      },
+      "odds_O2": null,
+      "last5_xg_xga_home_team": [
+        [
+          1.96,
+          0.79
+        ],
+        [
+          1.04,
+          1.95
+        ],
+        [
+          1.03,
+          0.49
+        ],
+        [
+          2.37,
+          2.22
+        ],
+        [
+          3.12,
+          1.51
+        ]
+      ],
+      "last5_xg_xga_away_team": [
+        [
+          1.89,
+          2.26
+        ],
+        [
+          1.28,
+          1.14
+        ],
+        [
+          1.96,
+          1.09
+        ],
+        [
+          0.82,
+          1.46
+        ],
+        [
+          1.41,
+          1.65
+        ]
+      ],
+      "mean_last5_home_team": [
+        1.904,
+        1.3920000000000001
+      ],
+      "mean_last5_away_team": [
+        1.472,
+        1.52
+      ],
+      "venue_xg_xga_home": [
+        2.31,
+        1.38
+      ],
+      "venue_xg_xga_away": [
+        0.9,
+        1.27
+      ],
+      "baseline_lambda_home": 1.751,
+      "baseline_lambda_away": 1.286,
+      "goal_baseline_options": [
+        {
+          "side": "over",
+          "line": 3.25,
+          "hk": 0.96,
+          "p_settlement_uncalibrated": {
+            "1": 0.361057,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.223991,
+            "-1": 0.414952
+          },
+          "model_ev_uncalibrated": -0.180333,
+          "venue_only_ev": -0.227377,
+          "recent_only_ev": -0.133766
+        },
+        {
+          "side": "under",
+          "line": 3.25,
+          "hk": 0.99,
+          "p_settlement_uncalibrated": {
+            "1": 0.414952,
+            "0.5": 0.223991,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.361057
+          },
+          "model_ev_uncalibrated": 0.160621,
+          "venue_only_ev": 0.208383,
+          "recent_only_ev": 0.113332
+        },
+        {
+          "side": "home",
+          "line": -2,
+          "hk": 1.13,
+          "p_settlement_uncalibrated": {
+            "1": 0.115224,
+            "0.5": 0.0,
+            "0": 0.146864,
+            "-0.5": 0.0,
+            "-1": 0.737912
+          },
+          "model_ev_uncalibrated": -0.607709,
+          "venue_only_ev": -0.55674,
+          "recent_only_ev": -0.6541
+        },
+        {
+          "side": "away",
+          "line": 2,
+          "hk": 0.84,
+          "p_settlement_uncalibrated": {
+            "1": 0.737912,
+            "0.5": 0.0,
+            "0": 0.146864,
+            "-0.5": 0.0,
+            "-1": 0.115224
+          },
+          "model_ev_uncalibrated": 0.504622,
+          "venue_only_ev": 0.460924,
+          "recent_only_ev": 0.544379
+        }
+      ],
+      "prediction": {
+        "label": "Hull City +2 bàn",
+        "market": "goals_handicap",
+        "side": "away",
+        "line": 2,
+        "hk_odds": 0.84,
+        "decimal_odds": 1.84,
+        "evidence_grade": "B",
+        "reason_and_risk": "Hull bất bại 5 vòng; City có khả năng thắng đậm, chênh lệch baseline và thị trường lớn.",
+        "triple_id": "A",
+        "settlement": "PENDING"
+      },
+      "xi_status": "not_verified",
+      "stat_sources": [
+        "https://scoutspecialist.com/en/premier-league/man-city",
+        "https://scoutspecialist.com/en/premier-league/hull-city"
+      ]
+    },
+    {
+      "id": "011-05",
+      "home": "Sevilla",
+      "away": "Racing",
+      "kickoff_ict": "2026-12-19T20:00:00+07:00",
+      "odds_O1": {
+        "goals": {
+          "total": {
+            "line": 3.25,
+            "over_hk": 0.89,
+            "under_hk": 1.06
+          },
+          "handicap": {
+            "home_line": -1.25,
+            "away_line": 1.25,
+            "home_hk": 0.98,
+            "away_hk": 0.97
+          }
+        }
+      },
+      "odds_O2": null,
+      "last5_xg_xga_home_team": [
+        [
+          1.68,
+          0.6
+        ],
+        [
+          2.25,
+          0.58
+        ],
+        [
+          1.24,
+          1.27
+        ],
+        [
+          2.43,
+          0.43
+        ],
+        [
+          0.51,
+          0.94
+        ]
+      ],
+      "last5_xg_xga_away_team": [
+        [
+          2.44,
+          2.08
+        ],
+        [
+          3.25,
+          2.98
+        ],
+        [
+          1.81,
+          1.42
+        ],
+        [
+          1.92,
+          0.91
+        ],
+        [
+          1.52,
+          2.94
+        ]
+      ],
+      "mean_last5_home_team": [
+        1.6219999999999999,
+        0.764
+      ],
+      "mean_last5_away_team": [
+        2.1879999999999997,
+        2.066
+      ],
+      "venue_xg_xga_home": [
+        1.5,
+        1.08
+      ],
+      "venue_xg_xga_away": [
+        1.32,
+        2.73
+      ],
+      "baseline_lambda_home": 1.9795,
+      "baseline_lambda_away": 1.338,
+      "goal_baseline_options": [
+        {
+          "side": "over",
+          "line": 3.25,
+          "hk": 0.89,
+          "p_settlement_uncalibrated": {
+            "1": 0.423525,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.220551,
+            "-1": 0.355924
+          },
+          "model_ev_uncalibrated": -0.089263,
+          "venue_only_ev": -0.090279,
+          "recent_only_ev": -0.088247
+        },
+        {
+          "side": "under",
+          "line": 3.25,
+          "hk": 1.06,
+          "p_settlement_uncalibrated": {
+            "1": 0.355924,
+            "0.5": 0.220551,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.423525
+          },
+          "model_ev_uncalibrated": 0.070647,
+          "venue_only_ev": 0.071755,
+          "recent_only_ev": 0.069539
+        },
+        {
+          "side": "home",
+          "line": -1.25,
+          "hk": 0.98,
+          "p_settlement_uncalibrated": {
+            "1": 0.304549,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.21929,
+            "-1": 0.47616
+          },
+          "model_ev_uncalibrated": -0.287347,
+          "venue_only_ev": -0.178727,
+          "recent_only_ev": -0.390741
+        },
+        {
+          "side": "away",
+          "line": 1.25,
+          "hk": 0.97,
+          "p_settlement_uncalibrated": {
+            "1": 0.47616,
+            "0.5": 0.21929,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.304549
+          },
+          "model_ev_uncalibrated": 0.263682,
+          "venue_only_ev": 0.155689,
+          "recent_only_ev": 0.366429
+        }
+      ],
+      "prediction": {
+        "label": "Racing Santander +1.25 bàn",
+        "market": "goals_handicap",
+        "side": "away",
+        "line": 1.25,
+        "hk_odds": 0.97,
+        "decimal_odds": 1.97,
+        "evidence_grade": "B",
+        "reason_and_risk": "Khả năng tạo cơ hội của Racing tốt; phòng ngự sân khách yếu, nhiều vắng mặt.",
+        "triple_id": "C",
+        "settlement": "PENDING"
+      },
+      "xi_status": "not_verified",
+      "stat_sources": [
+        "https://scoutspecialist.com/en/la-liga/sevilla",
+        "https://scoutspecialist.com/en/la-liga/racing-santander"
+      ]
+    },
+    {
+      "id": "011-06",
+      "home": "Valencia",
+      "away": "Espanyol",
+      "kickoff_ict": "2026-12-19T22:15:00+07:00",
+      "odds_O1": {
+        "goals": {
+          "total": {
+            "line": 2.25,
+            "over_hk": 0.94,
+            "under_hk": 1.02
+          },
+          "handicap": {
+            "home_line": -0.25,
+            "away_line": 0.25,
+            "home_hk": 0.95,
+            "away_hk": 1.01
+          }
+        },
+        "corners": {
+          "total": {
+            "line": 9.5,
+            "over_hk": 1.03,
+            "under_hk": 0.86
+          },
+          "handicap": {
+            "home_line": -1,
+            "away_line": 1,
+            "home_hk": 0.98,
+            "away_hk": 0.92
+          }
+        },
+        "yellow_cards": {
+          "total": {
+            "line": 4.75,
+            "over_hk": 0.88,
+            "under_hk": 1.01
+          },
+          "handicap": {
+            "home_line": 0.25,
+            "away_line": -0.25,
+            "home_hk": 0.87,
+            "away_hk": 1.02
+          }
+        }
+      },
+      "odds_O2": null,
+      "last5_xg_xga_home_team": [
+        [
+          0.26,
+          2.39
+        ],
+        [
+          0.79,
+          0.72
+        ],
+        [
+          0.7,
+          0.94
+        ],
+        [
+          2.08,
+          1.3
+        ],
+        [
+          1.07,
+          0.56
+        ]
+      ],
+      "last5_xg_xga_away_team": [
+        [
+          0.73,
+          0.25
+        ],
+        [
+          0.6,
+          1.53
+        ],
+        [
+          1.39,
+          0.43
+        ],
+        [
+          1.44,
+          2.61
+        ],
+        [
+          2.67,
+          1.29
+        ]
+      ],
+      "mean_last5_home_team": [
+        0.9800000000000001,
+        1.182
+      ],
+      "mean_last5_away_team": [
+        1.366,
+        1.222
+      ],
+      "venue_xg_xga_home": [
+        0.93,
+        1.69
+      ],
+      "venue_xg_xga_away": [
+        0.95,
+        1.56
+      ],
+      "baseline_lambda_home": 1.173,
+      "baseline_lambda_away": 1.297,
+      "goal_baseline_options": [
+        {
+          "side": "over",
+          "line": 2.25,
+          "hk": 0.94,
+          "p_settlement_uncalibrated": {
+            "1": 0.448469,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.258022,
+            "-1": 0.293509
+          },
+          "model_ev_uncalibrated": -0.00096,
+          "venue_only_ev": 0.04365,
+          "recent_only_ev": -0.046767
+        },
+        {
+          "side": "under",
+          "line": 2.25,
+          "hk": 1.02,
+          "p_settlement_uncalibrated": {
+            "1": 0.293509,
+            "0.5": 0.258022,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.448469
+          },
+          "model_ev_uncalibrated": -0.017498,
+          "venue_only_ev": -0.064,
+          "recent_only_ev": 0.030244
+        },
+        {
+          "side": "home",
+          "line": -0.25,
+          "hk": 0.95,
+          "p_settlement_uncalibrated": {
+            "1": 0.334651,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.271326,
+            "-1": 0.394023
+          },
+          "model_ev_uncalibrated": -0.211768,
+          "venue_only_ev": -0.185708,
+          "recent_only_ev": -0.238671
+        },
+        {
+          "side": "away",
+          "line": 0.25,
+          "hk": 1.01,
+          "p_settlement_uncalibrated": {
+            "1": 0.394023,
+            "0.5": 0.271326,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.334651
+          },
+          "model_ev_uncalibrated": 0.200332,
+          "venue_only_ev": 0.173413,
+          "recent_only_ev": 0.228122
+        }
+      ],
+      "prediction": {
+        "label": "Espanyol +0.25 bàn",
+        "market": "goals_handicap",
+        "side": "away",
+        "line": 0.25,
+        "hk_odds": 1.01,
+        "decimal_odds": 2.01,
+        "evidence_grade": "B",
+        "reason_and_risk": "Valencia chưa thắng sân nhà, xG thấp; Espanyol cũng chịu nhiều cú sút sân khách.",
+        "triple_id": "A",
+        "settlement": "PENDING"
+      },
+      "xi_status": "not_verified",
+      "stat_sources": [
+        "https://scoutspecialist.com/en/la-liga/valencia",
+        "https://scoutspecialist.com/en/la-liga/espanyol"
+      ],
+      "venue_corners_for_against": {
+        "home": [
+          4.1,
+          4.8
+        ],
+        "away": [
+          3.8,
+          6.9
+        ]
+      },
+      "baseline_corners": {
+        "home": 5.5,
+        "away": 4.3
+      }
+    },
+    {
+      "id": "011-07",
+      "home": "Elversberg",
+      "away": "HSV",
+      "kickoff_ict": "2026-12-19T21:30:00+07:00",
+      "odds_O1": {
+        "goals": {
+          "total": {
+            "line": 3,
+            "over_hk": 0.85,
+            "under_hk": 1.11
+          },
+          "handicap": {
+            "home_line": -0.75,
+            "away_line": 0.75,
+            "home_hk": 0.89,
+            "away_hk": 1.07
+          }
+        },
+        "corners": {
+          "total": {
+            "line": 10.5,
+            "over_hk": 0.99,
+            "under_hk": 0.9
+          },
+          "handicap": {
+            "home_line": -2,
+            "away_line": 2,
+            "home_hk": 0.94,
+            "away_hk": 0.96
+          }
+        },
+        "yellow_cards": {
+          "total": {
+            "line": 4,
+            "over_hk": 0.84,
+            "under_hk": 1.05
+          },
+          "handicap": {
+            "home_line": 0.25,
+            "away_line": -0.25,
+            "home_hk": 0.96,
+            "away_hk": 0.94
+          }
+        }
+      },
+      "odds_O2": null,
+      "last5_xg_xga_home_team": [
+        [
+          1.31,
+          1.61
+        ],
+        [
+          1.05,
+          0.85
+        ],
+        [
+          2.2,
+          2.46
+        ],
+        [
+          4.58,
+          3.28
+        ],
+        [
+          2.31,
+          0.8
+        ]
+      ],
+      "last5_xg_xga_away_team": [
+        [
+          2.36,
+          2.28
+        ],
+        [
+          1.6,
+          1.6
+        ],
+        [
+          0.69,
+          0.52
+        ],
+        [
+          3.5,
+          2.3
+        ],
+        [
+          1.1,
+          1.75
+        ]
+      ],
+      "mean_last5_home_team": [
+        2.29,
+        1.8
+      ],
+      "mean_last5_away_team": [
+        1.85,
+        1.69
+      ],
+      "venue_xg_xga_home": [
+        2.11,
+        2.33
+      ],
+      "venue_xg_xga_away": [
+        1.43,
+        1.72
+      ],
+      "baseline_lambda_home": 1.9525,
+      "baseline_lambda_away": 1.8525,
+      "goal_baseline_options": [
+        {
+          "side": "over",
+          "line": 3,
+          "hk": 0.85,
+          "p_settlement_uncalibrated": {
+            "1": 0.527538,
+            "0.5": 0.0,
+            "0": 0.204372,
+            "-0.5": 0.0,
+            "-1": 0.26809
+          },
+          "model_ev_uncalibrated": 0.180317,
+          "venue_only_ev": 0.176963,
+          "recent_only_ev": 0.18366
+        },
+        {
+          "side": "under",
+          "line": 3,
+          "hk": 1.11,
+          "p_settlement_uncalibrated": {
+            "1": 0.26809,
+            "0.5": 0.0,
+            "0": 0.204372,
+            "-0.5": 0.0,
+            "-1": 0.527538
+          },
+          "model_ev_uncalibrated": -0.229958,
+          "venue_only_ev": -0.226119,
+          "recent_only_ev": -0.233784
+        },
+        {
+          "side": "home",
+          "line": -0.75,
+          "hk": 0.89,
+          "p_settlement_uncalibrated": {
+            "1": 0.22683,
+            "0.5": 0.186648,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.586522
+          },
+          "model_ev_uncalibrated": -0.301584,
+          "venue_only_ev": -0.325051,
+          "recent_only_ev": -0.277949
+        },
+        {
+          "side": "away",
+          "line": 0.75,
+          "hk": 1.07,
+          "p_settlement_uncalibrated": {
+            "1": 0.586522,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.186648,
+            "-1": 0.22683
+          },
+          "model_ev_uncalibrated": 0.307424,
+          "venue_only_ev": 0.333091,
+          "recent_only_ev": 0.28157
+        }
+      ],
+      "prediction": {
+        "label": "Hamburger SV +2 góc",
+        "market": "corners_handicap",
+        "side": "away",
+        "line": 2,
+        "hk_odds": 0.96,
+        "decimal_odds": 1.96,
+        "evidence_grade": "B",
+        "reason_and_risk": "Elversberg sân nhà góc 4.5/7.5; Hamburg sân khách 4.6/4.7; XI biên chưa xác nhận.",
+        "triple_id": "A",
+        "settlement": "PENDING"
+      },
+      "xi_status": "not_verified",
+      "stat_sources": [
+        "https://scoutspecialist.com/en/bundesliga/sv-elversberg",
+        "https://scoutspecialist.com/en/bundesliga/amburgo"
+      ],
+      "venue_corners_for_against": {
+        "home": [
+          4.5,
+          7.5
+        ],
+        "away": [
+          4.6,
+          4.7
+        ]
+      },
+      "baseline_corners": {
+        "home": 4.6,
+        "away": 6.05
+      }
+    },
+    {
+      "id": "011-08",
+      "home": "Augsburg",
+      "away": "Paderborn",
+      "kickoff_ict": "2026-12-19T21:30:00+07:00",
+      "odds_O1": {
+        "goals": {
+          "total": {
+            "line": 3.5,
+            "over_hk": 0.95,
+            "under_hk": 1.01
+          },
+          "handicap": {
+            "home_line": -1.25,
+            "away_line": 1.25,
+            "home_hk": 1.12,
+            "away_hk": 0.85
+          }
+        },
+        "corners": {
+          "total": {
+            "line": 10,
+            "over_hk": 0.89,
+            "under_hk": 1.0
+          },
+          "handicap": {
+            "home_line": -1.75,
+            "away_line": 1.75,
+            "home_hk": 1.01,
+            "away_hk": 0.88
+          }
+        },
+        "yellow_cards": {
+          "total": {
+            "line": 3.5,
+            "over_hk": 0.97,
+            "under_hk": 0.92
+          },
+          "handicap": {
+            "home_line": 0.25,
+            "away_line": -0.25,
+            "home_hk": 0.88,
+            "away_hk": 1.01
+          }
+        }
+      },
+      "odds_O2": null,
+      "last5_xg_xga_home_team": [
+        [
+          1.9,
+          1.68
+        ],
+        [
+          3.59,
+          1.22
+        ],
+        [
+          2.03,
+          1.14
+        ],
+        [
+          1.24,
+          1.18
+        ],
+        [
+          1.54,
+          1.21
+        ]
+      ],
+      "last5_xg_xga_away_team": [
+        [
+          2.33,
+          1.77
+        ],
+        [
+          0.63,
+          4.05
+        ],
+        [
+          5.39,
+          1.28
+        ],
+        [
+          2.37,
+          2.89
+        ],
+        [
+          0.8,
+          2.31
+        ]
+      ],
+      "mean_last5_home_team": [
+        2.06,
+        1.286
+      ],
+      "mean_last5_away_team": [
+        2.304,
+        2.46
+      ],
+      "venue_xg_xga_home": [
+        2.21,
+        2.11
+      ],
+      "venue_xg_xga_away": [
+        1.07,
+        2.37
+      ],
+      "baseline_lambda_home": 2.275,
+      "baseline_lambda_away": 1.6925,
+      "goal_baseline_options": [
+        {
+          "side": "over",
+          "line": 3.5,
+          "hk": 0.95,
+          "p_settlement_uncalibrated": {
+            "1": 0.560155,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.439845
+          },
+          "model_ev_uncalibrated": 0.092302,
+          "venue_only_ev": 0.058346,
+          "recent_only_ev": 0.125541
+        },
+        {
+          "side": "under",
+          "line": 3.5,
+          "hk": 1.01,
+          "p_settlement_uncalibrated": {
+            "1": 0.439845,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.560155
+          },
+          "model_ev_uncalibrated": -0.115911,
+          "venue_only_ev": -0.080911,
+          "recent_only_ev": -0.150173
+        },
+        {
+          "side": "home",
+          "line": -1.25,
+          "hk": 1.12,
+          "p_settlement_uncalibrated": {
+            "1": 0.311461,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.199908,
+            "-1": 0.48863
+          },
+          "model_ev_uncalibrated": -0.239748,
+          "venue_only_ev": -0.197268,
+          "recent_only_ev": -0.280693
+        },
+        {
+          "side": "away",
+          "line": 1.25,
+          "hk": 0.85,
+          "p_settlement_uncalibrated": {
+            "1": 0.48863,
+            "0.5": 0.199908,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.311461
+          },
+          "model_ev_uncalibrated": 0.188835,
+          "venue_only_ev": 0.15182,
+          "recent_only_ev": 0.224508
+        }
+      ],
+      "prediction": {
+        "label": "Xỉu 3.5 thẻ vàng",
+        "market": "yellow_cards_total",
+        "side": "under",
+        "line": 3.5,
+        "hk_odds": 0.92,
+        "decimal_odds": 1.92,
+        "evidence_grade": "C",
+        "reason_and_risk": "Hai đội ít vàng và phạm lỗi; thiếu phân phối yellow-only và điều kiện game state.",
+        "triple_id": null,
+        "settlement": "PENDING"
+      },
+      "xi_status": "not_verified",
+      "stat_sources": [
+        "https://scoutspecialist.com/en/bundesliga/augusta",
+        "https://scoutspecialist.com/en/bundesliga/sc-paderborn-07"
+      ],
+      "venue_corners_for_against": {
+        "home": [
+          5.3,
+          4.4
+        ],
+        "away": [
+          3.7,
+          7.0
+        ]
+      },
+      "baseline_corners": {
+        "home": 6.15,
+        "away": 4.05
+      }
+    },
+    {
+      "id": "011-09",
+      "home": "Leverkusen",
+      "away": "Frankfurt",
+      "kickoff_ict": "2026-12-19T21:30:00+07:00",
+      "odds_O1": {
+        "goals": {
+          "total": {
+            "line": 4,
+            "over_hk": 0.9,
+            "under_hk": 1.05
+          },
+          "handicap": {
+            "home_line": -1.5,
+            "away_line": 1.5,
+            "home_hk": 1.08,
+            "away_hk": 0.88
+          }
+        },
+        "corners": {
+          "total": {
+            "line": 10.5,
+            "over_hk": 0.79,
+            "under_hk": 1.11
+          },
+          "handicap": {
+            "home_line": -2.75,
+            "away_line": 2.75,
+            "home_hk": 0.91,
+            "away_hk": 0.99
+          }
+        },
+        "yellow_cards": {
+          "total": {
+            "line": 4,
+            "over_hk": 0.98,
+            "under_hk": 0.94
+          },
+          "handicap": {
+            "home_line": 0.75,
+            "away_line": -0.75,
+            "home_hk": 0.94,
+            "away_hk": 0.96
+          }
+        }
+      },
+      "odds_O2": null,
+      "last5_xg_xga_home_team": [
+        [
+          1.75,
+          1.59
+        ],
+        [
+          4.05,
+          0.63
+        ],
+        [
+          2.89,
+          1.02
+        ],
+        [
+          4.58,
+          1.09
+        ],
+        [
+          2.41,
+          0.94
+        ]
+      ],
+      "last5_xg_xga_away_team": [
+        [
+          1.77,
+          2.33
+        ],
+        [
+          2.41,
+          2.3
+        ],
+        [
+          1.1,
+          2.26
+        ],
+        [
+          2.34,
+          1.06
+        ],
+        [
+          2.26,
+          1.14
+        ]
+      ],
+      "mean_last5_home_team": [
+        3.136,
+        1.0539999999999998
+      ],
+      "mean_last5_away_team": [
+        1.9759999999999998,
+        1.818
+      ],
+      "venue_xg_xga_home": [
+        2.95,
+        1.19
+      ],
+      "venue_xg_xga_away": [
+        1.57,
+        2.18
+      ],
+      "baseline_lambda_home": 2.521,
+      "baseline_lambda_away": 1.4475,
+      "goal_baseline_options": [
+        {
+          "side": "over",
+          "line": 4,
+          "hk": 0.9,
+          "p_settlement_uncalibrated": {
+            "1": 0.365009,
+            "0.5": 0.0,
+            "0": 0.195342,
+            "-0.5": 0.0,
+            "-1": 0.439648
+          },
+          "model_ev_uncalibrated": -0.11114,
+          "venue_only_ev": -0.119911,
+          "recent_only_ev": -0.102394
+        },
+        {
+          "side": "under",
+          "line": 4,
+          "hk": 1.05,
+          "p_settlement_uncalibrated": {
+            "1": 0.439648,
+            "0.5": 0.0,
+            "0": 0.195342,
+            "-0.5": 0.0,
+            "-1": 0.365009
+          },
+          "model_ev_uncalibrated": 0.096621,
+          "venue_only_ev": 0.106084,
+          "recent_only_ev": 0.087186
+        },
+        {
+          "side": "home",
+          "line": -1.5,
+          "hk": 1.08,
+          "p_settlement_uncalibrated": {
+            "1": 0.401885,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.598115
+          },
+          "model_ev_uncalibrated": -0.16408,
+          "venue_only_ev": -0.120039,
+          "recent_only_ev": -0.207279
+        },
+        {
+          "side": "away",
+          "line": 1.5,
+          "hk": 0.88,
+          "p_settlement_uncalibrated": {
+            "1": 0.598115,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.401885
+          },
+          "model_ev_uncalibrated": 0.124457,
+          "venue_only_ev": 0.08465,
+          "recent_only_ev": 0.163502
+        }
+      ],
+      "prediction": {
+        "label": "Tài 10.5 góc",
+        "market": "corners_total",
+        "side": "over",
+        "line": 10.5,
+        "hk_odds": 0.79,
+        "decimal_odds": 1.79,
+        "evidence_grade": "B",
+        "reason_and_risk": "Leverkusen sân nhà tổng 12.7, Frankfurt sân khách 10.7; odds thấp và phương sai cao.",
+        "triple_id": "B",
+        "settlement": "PENDING"
+      },
+      "xi_status": "not_verified",
+      "stat_sources": [
+        "https://scoutspecialist.com/en/bundesliga/leverkusen",
+        "https://scoutspecialist.com/en/bundesliga/francoforte"
+      ],
+      "venue_corners_for_against": {
+        "home": [
+          9.7,
+          3.0
+        ],
+        "away": [
+          5.7,
+          5.0
+        ]
+      },
+      "baseline_corners": {
+        "home": 7.35,
+        "away": 4.35
+      }
+    },
+    {
+      "id": "011-10",
+      "home": "Mainz",
+      "away": "Köln",
+      "kickoff_ict": "2026-12-19T21:30:00+07:00",
+      "odds_O1": {
+        "goals": {
+          "total": {
+            "line": 3.25,
+            "over_hk": 1.13,
+            "under_hk": 0.83
+          },
+          "handicap": {
+            "home_line": -0.5,
+            "away_line": 0.5,
+            "home_hk": 1.12,
+            "away_hk": 0.85
+          }
+        },
+        "corners": {
+          "total": {
+            "line": 10.5,
+            "over_hk": 1.0,
+            "under_hk": 0.89
+          },
+          "handicap": {
+            "home_line": -2,
+            "away_line": 2,
+            "home_hk": 0.97,
+            "away_hk": 0.93
+          }
+        },
+        "yellow_cards": {
+          "total": {
+            "line": 4,
+            "over_hk": 0.82,
+            "under_hk": 1.06
+          },
+          "handicap": {
+            "home_line": 0.25,
+            "away_line": -0.25,
+            "home_hk": 0.88,
+            "away_hk": 1.01
+          }
+        }
+      },
+      "odds_O2": null,
+      "last5_xg_xga_home_team": [
+        [
+          0.64,
+          2.7
+        ],
+        [
+          1.22,
+          3.59
+        ],
+        [
+          1.59,
+          0.65
+        ],
+        [
+          2.27,
+          1.26
+        ],
+        [
+          0.8,
+          1.89
+        ]
+      ],
+      "last5_xg_xga_away_team": [
+        [
+          1.59,
+          1.75
+        ],
+        [
+          2.01,
+          1.12
+        ],
+        [
+          2.46,
+          2.2
+        ],
+        [
+          1.18,
+          1.24
+        ],
+        [
+          4.47,
+          2.73
+        ]
+      ],
+      "mean_last5_home_team": [
+        1.304,
+        2.0180000000000002
+      ],
+      "mean_last5_away_team": [
+        2.3419999999999996,
+        1.8080000000000003
+      ],
+      "venue_xg_xga_home": [
+        1.61,
+        1.81
+      ],
+      "venue_xg_xga_away": [
+        1.58,
+        1.67
+      ],
+      "baseline_lambda_home": 1.598,
+      "baseline_lambda_away": 1.9375,
+      "goal_baseline_options": [
+        {
+          "side": "over",
+          "line": 3.25,
+          "hk": 1.13,
+          "p_settlement_uncalibrated": {
+            "1": 0.471008,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.214661,
+            "-1": 0.314331
+          },
+          "model_ev_uncalibrated": 0.110577,
+          "venue_only_ev": 0.020408,
+          "recent_only_ev": 0.19704
+        },
+        {
+          "side": "under",
+          "line": 3.25,
+          "hk": 0.83,
+          "p_settlement_uncalibrated": {
+            "1": 0.314331,
+            "0.5": 0.214661,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.471008
+          },
+          "model_ev_uncalibrated": -0.121029,
+          "venue_only_ev": -0.043479,
+          "recent_only_ev": -0.195421
+        },
+        {
+          "side": "home",
+          "line": -0.5,
+          "hk": 1.12,
+          "p_settlement_uncalibrated": {
+            "1": 0.321703,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.678297
+          },
+          "model_ev_uncalibrated": -0.317989,
+          "venue_only_ev": -0.206976,
+          "recent_only_ev": -0.41775
+        },
+        {
+          "side": "away",
+          "line": 0.5,
+          "hk": 0.85,
+          "p_settlement_uncalibrated": {
+            "1": 0.678297,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.321703
+          },
+          "model_ev_uncalibrated": 0.254849,
+          "venue_only_ev": 0.157974,
+          "recent_only_ev": 0.341904
+        }
+      ],
+      "prediction": {
+        "label": "Köln +0.5 bàn",
+        "market": "goals_handicap",
+        "side": "away",
+        "line": 0.5,
+        "hk_odds": 0.85,
+        "decimal_odds": 1.85,
+        "evidence_grade": "B",
+        "reason_and_risk": "Mainz yếu sân nhà; Köln chưa thắng sân khách và có rủi ro nhân sự phòng ngự.",
+        "triple_id": "B",
+        "settlement": "PENDING"
+      },
+      "xi_status": "not_verified",
+      "stat_sources": [
+        "https://scoutspecialist.com/en/bundesliga/magonza",
+        "https://scoutspecialist.com/en/bundesliga/colonia"
+      ],
+      "venue_corners_for_against": {
+        "home": [
+          6.3,
+          4.6
+        ],
+        "away": [
+          4.0,
+          5.7
+        ]
+      },
+      "baseline_corners": {
+        "home": 6.0,
+        "away": 4.3
+      }
+    },
+    {
+      "id": "011-11",
+      "home": "Sassuolo",
+      "away": "Parma",
+      "kickoff_ict": "2026-12-19T21:00:00+07:00",
+      "odds_O1": {
+        "goals": {
+          "total": {
+            "line": 2.5,
+            "over_hk": 0.9,
+            "under_hk": 1.05
+          },
+          "handicap": {
+            "home_line": -0.5,
+            "away_line": 0.5,
+            "home_hk": 0.87,
+            "away_hk": 1.09
+          }
+        },
+        "corners": {
+          "total": {
+            "line": 9.5,
+            "over_hk": 0.97,
+            "under_hk": 0.92
+          },
+          "handicap": {
+            "home_line": -2.25,
+            "away_line": 2.25,
+            "home_hk": 1.02,
+            "away_hk": 0.87
+          }
+        },
+        "yellow_cards": {
+          "total": {
+            "line": 3.75,
+            "over_hk": 0.91,
+            "under_hk": 0.96
+          },
+          "handicap": {
+            "home_line": 0.5,
+            "away_line": -0.5,
+            "home_hk": 0.87,
+            "away_hk": 1.02
+          }
+        }
+      },
+      "odds_O2": null,
+      "last5_xg_xga_home_team": [
+        [
+          0.34,
+          3.81
+        ],
+        [
+          1.74,
+          2.16
+        ],
+        [
+          0.93,
+          1.51
+        ],
+        [
+          0.76,
+          3.54
+        ],
+        [
+          1.23,
+          0.79
+        ]
+      ],
+      "last5_xg_xga_away_team": [
+        [
+          1.52,
+          3.58
+        ],
+        [
+          2.07,
+          3.02
+        ],
+        [
+          0.68,
+          2.05
+        ],
+        [
+          0.61,
+          1.5
+        ],
+        [
+          0.63,
+          2.1
+        ]
+      ],
+      "mean_last5_home_team": [
+        1.0,
+        2.3619999999999997
+      ],
+      "mean_last5_away_team": [
+        1.1019999999999999,
+        2.4499999999999997
+      ],
+      "venue_xg_xga_home": [
+        1.22,
+        1.89
+      ],
+      "venue_xg_xga_away": [
+        0.64,
+        2.18
+      ],
+      "baseline_lambda_home": 1.7125,
+      "baseline_lambda_away": 1.4985,
+      "goal_baseline_options": [
+        {
+          "side": "over",
+          "line": 2.5,
+          "hk": 0.9,
+          "p_settlement_uncalibrated": {
+            "1": 0.622387,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.377613
+          },
+          "model_ev_uncalibrated": 0.182536,
+          "venue_only_ev": 0.080954,
+          "recent_only_ev": 0.27514
+        },
+        {
+          "side": "under",
+          "line": 2.5,
+          "hk": 1.05,
+          "p_settlement_uncalibrated": {
+            "1": 0.377613,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.622387
+          },
+          "model_ev_uncalibrated": -0.225894,
+          "venue_only_ev": -0.116292,
+          "recent_only_ev": -0.325809
+        },
+        {
+          "side": "home",
+          "line": -0.5,
+          "hk": 0.87,
+          "p_settlement_uncalibrated": {
+            "1": 0.429345,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.570655
+          },
+          "model_ev_uncalibrated": -0.197125,
+          "venue_only_ev": -0.109392,
+          "recent_only_ev": -0.277457
+        },
+        {
+          "side": "away",
+          "line": 0.5,
+          "hk": 1.09,
+          "p_settlement_uncalibrated": {
+            "1": 0.570655,
+            "0.5": 0.0,
+            "0": 0.0,
+            "-0.5": 0.0,
+            "-1": 0.429345
+          },
+          "model_ev_uncalibrated": 0.19267,
+          "venue_only_ev": 0.094615,
+          "recent_only_ev": 0.282452
+        }
+      ],
+      "prediction": {
+        "label": "Tài 2.5 bàn",
+        "market": "goals_total",
+        "side": "over",
+        "line": 2.5,
+        "hk_odds": 0.9,
+        "decimal_odds": 1.9,
+        "evidence_grade": "B",
+        "reason_and_risk": "Hai đội xGA cao, nhưng Parma hiệu suất ghi bàn rất yếu và derby có thể thận trọng.",
+        "triple_id": "C",
+        "settlement": "PENDING"
+      },
+      "xi_status": "not_verified",
+      "stat_sources": [
+        "https://scoutspecialist.com/en/serie-a/sassuolo",
+        "https://scoutspecialist.com/en/serie-a/parma"
+      ],
+      "venue_corners_for_against": {
+        "home": [
+          3.3,
+          5.0
+        ],
+        "away": [
+          2.9,
+          8.7
+        ]
+      },
+      "baseline_corners": {
+        "home": 6.0,
+        "away": 3.95
+      }
+    }
+  ],
+  "triples": [
+    {
+      "id": "A",
+      "legs": [
+        "011-04",
+        "011-06",
+        "011-07"
+      ],
+      "decimal_odds_if_all_full_win": 7.24886,
+      "status": "PENDING",
+      "purpose": "paper_test"
+    },
+    {
+      "id": "B",
+      "legs": [
+        "011-02",
+        "011-09",
+        "011-10"
+      ],
+      "decimal_odds_if_all_full_win": 6.72234,
+      "status": "PENDING",
+      "purpose": "paper_test"
+    },
+    {
+      "id": "C",
+      "legs": [
+        "011-01",
+        "011-05",
+        "011-11"
+      ],
+      "decimal_odds_if_all_full_win": 7.07427,
+      "status": "PENDING",
+      "purpose": "paper_test"
+    }
+  ],
+  "settlement_rules": {
+    "leg_states": [
+      "W",
+      "HW",
+      "P",
+      "HL",
+      "L",
+      "INVALID",
+      "PENDING"
+    ],
+    "positive_leg": "W or HW; track P separately; report with and without pushes",
+    "triple_positive": "settle actual aggregate return factor; any full loss gives zero; half-loss factors may still leave positive aggregate return depending on other legs; no monetary stakes recorded"
+  }
+}

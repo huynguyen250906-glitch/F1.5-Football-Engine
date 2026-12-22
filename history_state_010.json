@@ -1,0 +1,157 @@
+{
+  "system": "F1.5",
+  "as_of": "2026-12-19",
+  "last_batch": "010",
+  "last_prediction": "010-Q1",
+  "status": "restored procedural specification; not trained or validated; integration not verified",
+  "source": {
+    "file": "F1.5.docx",
+    "sha256": "62f47a689f1d9510cfea2dbe70ac7ecb5ce20d68ce865a7a963a467b2bbe9a1a",
+    "reference": "UPDATE F1.5 — Đợt 010; body blocks 07310–07472",
+    "verification": "historical claims transcribed, not independently verified"
+  },
+  "overall_valid_groups": {
+    "win": 2,
+    "loss": 13,
+    "total": 15,
+    "rate": 0.13333333333333333
+  },
+  "f15": {
+    "full_win": 9,
+    "half_win": 2,
+    "push": 1,
+    "full_loss": 10,
+    "half_loss": 1,
+    "invalid": 1,
+    "total_outputs": 24,
+    "valid_outputs": 23,
+    "wins": 11,
+    "win_rate_valid": 0.4782608695652174,
+    "win_rate_all": 0.4583333333333333,
+    "groups_valid": 5,
+    "groups_win": 1,
+    "groups_loss": 4,
+    "groups_invalid": 1,
+    "group_rate_valid": 0.2,
+    "group_rate_all": 0.16666666666666666
+  },
+  "batches": [
+    {
+      "batch": "008",
+      "wins": 2,
+      "outputs": 3,
+      "group_win": 0,
+      "group_loss": 1,
+      "group_invalid": 0
+    },
+    {
+      "batch": "009",
+      "wins": 8,
+      "outputs": 18,
+      "group_win": 1,
+      "group_loss": 3,
+      "group_invalid": 0
+    },
+    {
+      "batch": "010",
+      "wins": 1,
+      "outputs": 3,
+      "group_win": 0,
+      "group_loss": 0,
+      "group_invalid": 1
+    }
+  ],
+  "historical_groups": {
+    "001": [
+      0,
+      2
+    ],
+    "002": [
+      0,
+      3
+    ],
+    "003": [
+      1,
+      0
+    ],
+    "004": [
+      0,
+      2
+    ],
+    "005": null,
+    "006": [
+      0,
+      1
+    ],
+    "007": [
+      0,
+      1
+    ],
+    "008": [
+      0,
+      1
+    ],
+    "009": [
+      1,
+      3
+    ],
+    "010": {
+      "invalid": 1
+    }
+  },
+  "batch009_corrections": {
+    "Nordsjaelland–KuPS": "5–1",
+    "Kauno–Freiburg": "0–3",
+    "selected_wins": 5,
+    "selected_count": 12,
+    "excluded_wins": 3,
+    "excluded_count": 6
+  },
+  "weights": null,
+  "probability_calibrated": false,
+  "money_tracking": false,
+  "separate_from": "B1.4.4",
+  "pending": [
+    "F00 exact identity check",
+    "F04 event timeline",
+    "F09 card distribution",
+    "F12 selection comparison",
+    "F13 confirmed FT and version history",
+    "source permissions",
+    "database and Codex integration",
+    "historical model validation"
+  ],
+  "next_version_condition": "F1.6 only after data pipeline, database and quality-control integration verified",
+  "checklist_30": [
+    "Đúng trận, giờ, sân, thể thức",
+    "Đúng phạm vi và quy định thị trường",
+    "Bảng xếp hạng, động lực",
+    "Lịch tiếp theo, thể lực, di chuyển",
+    "Thời tiết và mặt sân",
+    "5–10 trận gần nhất",
+    "Dữ liệu đúng sân",
+    "Dữ liệu toàn mùa và từng đấu trường",
+    "Chất lượng đối thủ",
+    "Bàn thắng, xG, xGA, hiệu suất",
+    "Góc hưởng, góc chịu và chỉ số tấn công",
+    "Thẻ, lỗi và trọng tài",
+    "Phân phối, độ lệch chuẩn, ngoại lệ",
+    "Phân bố sự kiện theo phút",
+    "Game State khi dẫn, hòa, bị dẫn",
+    "Ảnh hưởng thẻ đỏ và thay người",
+    "Phản ứng sau bàn thắng",
+    "Lối chơi và sơ đồ",
+    "Tương khắc chiến thuật",
+    "Vai trò cầu thủ và người thay thế",
+    "Họp báo HLV hai đội",
+    "Báo chí địa phương và chuyên gia",
+    "Kiểm chứng các luận điểm trái chiều",
+    "Đối chiếu odds và biến động mốc",
+    "Xác minh XI chính thức",
+    "Phân tích tất cả thị trường được cung cấp",
+    "Phân phối xác suất và độ bất định",
+    "Kiểm tra các kịch bản bất lợi",
+    "So sánh với dự báo cơ sở",
+    "Xếp hạng, lựa chọn và lưu hồ sơ"
+  ]
+}

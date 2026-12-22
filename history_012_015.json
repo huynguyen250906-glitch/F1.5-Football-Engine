@@ -1,0 +1,387 @@
+{
+  "version": "F1.5",
+  "archive_date": "2026-12-22",
+  "source": "Current conversation: previously published decisions and UPDATE tables",
+  "verification": "Transcribed history, no independent result verification performed in infrastructure step 7. All reported outcomes remain subject to audit. No raw Odds API data included.",
+  "batches": [
+    {
+      "batch": "012",
+      "date_ict": "2026-12-20",
+      "records": [
+        {
+          "id": "01",
+          "home": "Brighton",
+          "away": "Ipswich",
+          "market": "corners_total",
+          "side": "under",
+          "line": 10,
+          "odds_hk": 0.99,
+          "reported_actual_home_away": [
+            12,
+            1
+          ],
+          "reported_settlement": "L",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "02",
+          "home": "Nottingham Forest",
+          "away": "Everton",
+          "market": "corners_handicap",
+          "side": "away",
+          "line": 1.25,
+          "odds_hk": 0.96,
+          "reported_actual_home_away": [
+            4,
+            3
+          ],
+          "reported_settlement": "HW",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "03",
+          "home": "Sunderland",
+          "away": "Crystal Palace",
+          "market": "corners_handicap",
+          "side": "home",
+          "line": -1.5,
+          "odds_hk": 0.96,
+          "reported_actual_home_away": [
+            7,
+            2
+          ],
+          "reported_settlement": "W",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "04",
+          "home": "Arsenal",
+          "away": "Manchester United",
+          "market": "goals_handicap",
+          "side": "away",
+          "line": 1.5,
+          "odds_hk": 0.95,
+          "reported_actual_home_away": [
+            3,
+            2
+          ],
+          "reported_settlement": "W",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "05",
+          "home": "Rayo Vallecano",
+          "away": "Malaga",
+          "market": "corners_handicap",
+          "side": "away",
+          "line": 2.5,
+          "odds_hk": 0.98,
+          "reported_actual_home_away": [
+            12,
+            7
+          ],
+          "reported_settlement": "L",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "06",
+          "home": "Fiorentina",
+          "away": "Bologna",
+          "market": null,
+          "side": null,
+          "line": null,
+          "odds_hk": null,
+          "reported_actual_home_away": null,
+          "reported_settlement": "EXCLUDED",
+          "eligible_as_reported": false,
+          "notes": "Gửi quá sát giờ đá; không phải mã đã khóa."
+        },
+        {
+          "id": "07",
+          "home": "Torino",
+          "away": "Cagliari",
+          "market": "corners_handicap",
+          "side": "away",
+          "line": 1.5,
+          "odds_hk": 0.88,
+          "reported_actual_home_away": [
+            6,
+            6
+          ],
+          "reported_settlement": "W",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "08",
+          "home": "Venezia",
+          "away": "Monza",
+          "market": "goals_handicap",
+          "side": "away",
+          "line": 0.25,
+          "odds_hk": 0.81,
+          "reported_actual_home_away": [
+            1,
+            2
+          ],
+          "reported_settlement": "W",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "09",
+          "home": "Celta Vigo",
+          "away": "Atletico Madrid",
+          "market": "corners_total",
+          "side": "under",
+          "line": 8.5,
+          "odds_hk": 0.99,
+          "reported_actual_home_away": [
+            6,
+            8
+          ],
+          "reported_settlement": "L",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "10",
+          "home": "Freiburg",
+          "away": "Stuttgart",
+          "market": "yellow_cards_total",
+          "side": "under",
+          "line": 3.75,
+          "odds_hk": 1.04,
+          "reported_actual_home_away": null,
+          "reported_settlement": "W_REPORTED_NOT_VERIFIED",
+          "eligible_as_reported": true,
+          "notes": "Chỉ có ghi nhận hai thẻ của Stiller, thiếu tổng thẻ cả trận; cần kiểm toán lại."
+        },
+        {
+          "id": "11",
+          "home": "Union Berlin",
+          "away": "Hoffenheim",
+          "market": "goals_total",
+          "side": "under",
+          "line": 3.5,
+          "odds_hk": 0.87,
+          "reported_actual_home_away": [
+            1,
+            5
+          ],
+          "reported_settlement": "L",
+          "eligible_as_reported": true,
+          "notes": null
+        }
+      ],
+      "groups": [
+        {
+          "id": 1,
+          "legs": [
+            "05",
+            "03",
+            "01"
+          ],
+          "reported": "L"
+        },
+        {
+          "id": 2,
+          "legs": [
+            "02",
+            "07",
+            "04"
+          ],
+          "reported": "W_WITH_HALF_WIN"
+        }
+      ]
+    },
+    {
+      "batch": "013",
+      "date_ict": "2026-12-21",
+      "records": [
+        {
+          "id": "01",
+          "home": "Alaves",
+          "away": "Elche",
+          "market": "corners_handicap",
+          "side": "away",
+          "line": 1.5,
+          "odds_hk": 0.89,
+          "reported_actual_home_away": [
+            6,
+            1
+          ],
+          "reported_settlement": "L",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "02",
+          "home": "Getafe",
+          "away": "Levante",
+          "market": "corners_handicap",
+          "side": "away",
+          "line": 1.25,
+          "odds_hk": 1.01,
+          "reported_actual_home_away": [
+            4,
+            2
+          ],
+          "reported_settlement": "L",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "03",
+          "home": "Deportivo La Coruna",
+          "away": "Real Madrid",
+          "market": "goals_handicap",
+          "side": "home",
+          "line": 2,
+          "odds_hk": 1.08,
+          "reported_actual_home_away": [
+            0,
+            3
+          ],
+          "reported_settlement": "L",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "04",
+          "home": "Schalke 04",
+          "away": "Borussia Monchengladbach",
+          "market": "corners_total",
+          "side": "under",
+          "line": 9.5,
+          "odds_hk": 0.96,
+          "reported_actual_home_away": [
+            6,
+            8
+          ],
+          "reported_settlement": "L",
+          "eligible_as_reported": true,
+          "notes": null
+        },
+        {
+          "id": "05",
+          "home": "Genoa",
+          "away": "Udinese",
+          "market": "goals_total",
+          "side": "over",
+          "line": 2,
+          "odds_hk": 0.96,
+          "reported_actual_home_away": [
+            0,
+            2
+          ],
+          "reported_settlement": "P",
+          "eligible_as_reported": false,
+          "notes": "Chưa xác minh thời điểm khóa trước trận; không tính thành tích chính thức."
+        },
+        {
+          "id": "06",
+          "home": "Atalanta",
+          "away": "Napoli",
+          "market": "goals_total",
+          "side": "under",
+          "line": 3.5,
+          "odds_hk": 0.97,
+          "reported_actual_home_away": [
+            2,
+            2
+          ],
+          "reported_settlement": "L",
+          "eligible_as_reported": true,
+          "notes": null
+        }
+      ],
+      "groups": [
+        {
+          "id": 1,
+          "legs": [
+            "02",
+            "06",
+            "01"
+          ],
+          "reported": "L"
+        },
+        {
+          "id": 2,
+          "legs": [
+            "05",
+            "04"
+          ],
+          "reported": "L_NOT_ELIGIBLE",
+          "notes": "Not included in official pre-match performance."
+        }
+      ]
+    },
+    {
+      "batch": "014",
+      "date_ict": "2026-12-22",
+      "records": [
+        {
+          "id": "01",
+          "home": "Chelsea",
+          "away": "Aston Villa",
+          "market": "goals_handicap",
+          "side": "away",
+          "line": 0.5,
+          "odds_hk": 0.84,
+          "reported_actual_home_away": null,
+          "reported_settlement": "PENDING",
+          "eligible_as_reported": null,
+          "notes": "Mã gốc; không tính lại khi cập nhật giá ở Batch 015."
+        }
+      ],
+      "groups": []
+    },
+    {
+      "batch": "015",
+      "date_ict": "2026-12-22",
+      "records": [
+        {
+          "id": "01",
+          "home": "Chelsea",
+          "away": "Aston Villa",
+          "market": "goals_handicap",
+          "side": "away",
+          "line": 0.5,
+          "odds_hk": 0.9,
+          "reported_actual_home_away": null,
+          "reported_settlement": "PENDING",
+          "eligible_as_reported": false,
+          "notes": "Snapshot cập nhật cùng trận 014-01; hạng U; không đếm trùng."
+        },
+        {
+          "id": "02",
+          "home": "Athletic Bilbao",
+          "away": "Real Betis",
+          "market": "goals_handicap",
+          "side": "home",
+          "line": -0.5,
+          "odds_hk": 0.97,
+          "reported_actual_home_away": null,
+          "reported_settlement": "PENDING",
+          "eligible_as_reported": null,
+          "notes": "Hạng U; dự báo phụ Bilbao -1.75 góc @0.92 không tính mã chính."
+        }
+      ],
+      "groups": []
+    }
+  ],
+  "reported_cumulative_after_013": {
+    "positive": 26,
+    "valid_total": 48,
+    "positive_groups": 4,
+    "valid_groups": 11,
+    "status": "Previously reported, not independently audited. Do not promote to official figures before resolving open cases."
+  },
+  "grade": "No retroactive grades assigned. Batch 015 U; earlier batches predate grade calibration."
+}
