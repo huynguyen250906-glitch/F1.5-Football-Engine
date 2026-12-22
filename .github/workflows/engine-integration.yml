@@ -1,0 +1,212 @@
+name: Football Engine Integration
+
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot_id:
+        description: Archived snapshot ID
+        required: true
+        default: '51036110393-51037720167-51038851445'
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SNAPSHOT_ID: ${{ inputs.snapshot_id }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify archived data and engine readiness
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          from collections import Counter
+          from datetime import date, datetime, timezone
+          from pathlib import Path
+
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+          def read_json(path):
+              return json.loads(path.read_bytes())
+
+          def verify_file(root, name, expected, size=None):
+              relative = Path(name)
+              require(not relative.is_absolute() and '..' not in relative.parts,
+                      'Invalid manifest path: ' + name)
+              path = root / relative
+              require(path.resolve().is_relative_to(root.resolve()),
+                      'Path outside archive: ' + name)
+              raw = path.read_bytes()
+              require(hashlib.sha256(raw).hexdigest() == expected,
+                      'SHA256 mismatch: ' + name)
+              if size is not None:
+                  require(len(raw) == size, 'Size mismatch: ' + name)
+              return path
+
+          def valid_ft(m):
+              s = m.get('score')
+              ft = s.get('ft') if isinstance(s, dict) else None
+              return (isinstance(ft, list) and len(ft) == 2 and
+                      all(type(x) is int and x >= 0 for x in ft))
+
+          now = datetime.now(timezone.utc)
+          root = Path('.')
+          archive = read_json(root / 'manifest.json')
+          require(archive['system'] == 'F1.5', 'Wrong system')
+          history_names = set()
+          for f in archive['files']:
+              p = verify_file(root, f['name'], f['sha256'], f['bytes'])
+              history_names.add(f['name'])
+              if p.suffix == '.json':
+                  read_json(p)
+          required_history = {
+              'MASTER.md', 'history_state_010.json', 'history_008_010.json',
+              'F1.5_Batch_011_pre_match.json', 'F1.5_UPDATE_011.json',
+              'history_012_015.json'
+          }
+          require(required_history <= history_names, 'Incomplete history manifest')
+          master = (root / 'MASTER.md').read_text(encoding='utf-8')
+          require(all(re.search(r'\bF%02d\b' % n, master) for n in range(14)),
+                  'Missing module in MASTER')
+
+          sid = os.environ['SNAPSHOT_ID']
+          require(re.fullmatch(r'[0-9]+-[0-9]+-[0-9]+', sid) is not None,
+                  'Invalid snapshot ID')
+          snap = root / 'data/snapshots' / sid
+          manifest = read_json(snap / 'manifest.json')
+          require(sid == '-'.join(str(manifest[k]) for k in
+                  ('fixture_run', 'lineup_run', 'database_run')), 'Run ID mismatch')
+          require(manifest['scope'] == 'historical research snapshot', 'Wrong scope')
+          for name, digest in manifest['files'].items():
+              verify_file(snap, name, digest)
+          actual_names = {p.relative_to(snap).as_posix() for p in snap.rglob('*')
+                          if p.is_file() and p != snap / 'manifest.json'}
+          require(actual_names == set(manifest['files']), 'Snapshot file list mismatch')
+
+          summary = read_json(snap / 'fixtures/summary.json')
+          validation = read_json(snap / 'validation.json')
+          require(str(validation['fixture_run_id']) == manifest['fixture_run'],
+                  'Wrong fixtures provenance')
+          require(str(validation['lineup_run_id']) == manifest['lineup_run'],
+                  'Wrong lineup provenance')
+          codes = {'en.1': 'Premier League', 'es.1': 'La Liga',
+                   'de.1': 'Bundesliga', 'it.1': 'Serie A', 'fr.1': 'Ligue 1',
+                   'nl.1': 'Eredivisie', 'pt.1': 'Primeira Liga', 'tr.1': 'Super Lig'}
+          totals = Counter()
+          leagues = {}
+          for code, league in codes.items():
+              p = snap / 'fixtures' / (code + '.json')
+              meta = summary['leagues'][league]
+              if not p.exists():
+                  require(meta['status'] == 'MISSING_SOURCE', 'Unexpected missing file')
+                  leagues[league] = {'status': 'MISSING_SOURCE'}
+                  continue
+              require(meta['status'] == 'OK', 'Unexpected source status')
+              rows = read_json(p)['matches']
+              require(isinstance(rows, list) and rows, 'Empty fixtures')
+              keys = Counter()
+              completed = []
+              uncertain = 0
+              for m in rows:
+                  require(all(isinstance(m.get(k), str) and m[k].strip()
+                              for k in ('team1', 'team2', 'date')), 'Invalid fixture')
+                  date.fromisoformat(m['date'])
+                  require(m['team1'] != m['team2'], 'Same team on both sides')
+                  keys[(m['date'], m['team1'], m['team2'])] += 1
+                  if valid_ft(m):
+                      completed.append(m)
+                  elif m.get('score') is not None:
+                      uncertain += 1
+              n = len(completed)
+              last = max((m['date'] for m in completed), default=None)
+              duplicates = sum(v for v in keys.values() if v > 1)
+              require((len(rows), n, last) ==
+                      (meta['matches'], meta['finished'], meta['last_result']),
+                      'Summary mismatch: ' + league)
+              totals.update(fixtures=len(rows), ft_format_ok=n,
+                            unverified_scores=uncertain, duplicate_candidate_rows=duplicates)
+              leagues[league] = {
+                  'status': 'HISTORICAL_ONLY', 'fixtures': len(rows),
+                  'ft_format_ok': n, 'unverified_scores': uncertain,
+                  'last_result': last,
+                  'result_age_days': (now.date() - date.fromisoformat(last)).days if last else None,
+                  'observed_mean_total_goals': round(sum(sum(m['score']['ft'])
+                        for m in completed) / n, 3) if n else None
+              }
+          for k in ('fixtures', 'ft_format_ok', 'unverified_scores', 'duplicate_candidate_rows'):
+              require(totals[k] == validation[k], 'Database report mismatch: ' + k)
+
+          lineup = read_json(snap / 'lineups.json')
+          require(lineup['data_type'] == 'historical', 'Unexpected lineup type')
+          require(len(lineup['teams']) == 2, 'Wrong number of teams')
+          require(len({t['team_id'] for t in lineup['teams']}) == 2, 'Duplicate team')
+          player_ids = []
+          for t in lineup['teams']:
+              xi = t['starting_xi']
+              require(len(xi) == 11 and len({p['player_id'] for p in xi}) == 11,
+                      'Invalid historical XI')
+              player_ids.extend(p['player_id'] for p in xi)
+          require(len(set(player_ids)) == len(player_ids) == validation['historical_xi_players'],
+                  'Historical XI count mismatch')
+
+          modules = {
+              'F00': ['ARCHIVE_VALIDATED', 'Hashes, fixture fields and count checks; live input not validated'],
+              'F01': ['HISTORICAL_BASELINE_ONLY', 'Observed goals only, no trained or opponent-adjusted model'],
+              'F02': ['HISTORICAL_XI_ONLY', 'No verified current pre-match XI feed'],
+              'F03': ['NOT_IMPLEMENTED', 'No tactical feature pipeline'],
+              'F04': ['NOT_IMPLEMENTED', 'No time-stamped game-state pipeline'],
+              'F05': ['NOT_IMPLEMENTED', 'No matchup model'],
+              'F06': ['NOT_IMPLEMENTED', 'No current external-context pipeline'],
+              'F07': ['BLOCKED_LIVE_DATA', 'HAR parser and PLAY historical HTTP tested; no verified same-line current odds'],
+              'F08': ['NOT_IMPLEMENTED', 'No scenario model'],
+              'F09': ['NOT_IMPLEMENTED', 'No current referee and card pipeline'],
+              'F10': ['HISTORY_READ_ONLY', 'Historical records preserved, independent backtest not run'],
+              'F11': ['NOT_TRAINED', 'No adaptive learning or fitted weights'],
+              'F12': ['NOT_VALIDATED', 'No out-of-sample comparison or calibration'],
+              'F13': ['ARCHIVE_VALIDATED', 'MASTER and history verified, old results not independently audited']
+          }
+          report = {
+              'system': 'F1.5', 'generated_at_utc': now.isoformat(),
+              'snapshot_id': sid, 'scope': manifest['scope'],
+              'integration_test': 'PASS', 'prediction_ready': False,
+              'history_files_verified': len(history_names),
+              'snapshot_files_verified': len(actual_names),
+              'counts': dict(totals), 'historical_xi_players': len(player_ids),
+              'leagues': leagues, 'modules': modules,
+              'new_predictions_counted': 0,
+              'limitations': ['No live odds or current XI verified',
+                              'Historical score format is not independent result verification',
+                              'Historical observations are not predictions',
+                              'No calibrated grades or trained model',
+                              'No external odds API used']
+          }
+          out = Path('engine-report')
+          out.mkdir(exist_ok=True)
+          (out / 'readiness.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+          print(json.dumps(report, indent=2))
+          print('ENGINE ARCHIVE INTEGRATION: PASS')
+          print('PREMATCH PREDICTION READY: NO')
+          PY
+
+      - name: Save integration report
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-engine-readiness
+          path: engine-report/readiness.json
+          retention-days: 7
+          if-no-files-found: error
