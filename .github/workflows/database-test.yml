@@ -1,0 +1,212 @@
+name: Football Database Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install database libraries
+        run: pip install duckdb "pandera[pandas]"
+
+      - name: Download fixtures
+        uses: actions/download-artifact@v4
+        with:
+          name: football-data
+          run-id: "51036110393"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: incoming/fixtures
+
+      - name: Download lineups
+        uses: actions/download-artifact@v4
+        with:
+          name: football-lineups
+          run-id: "51037720167"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: incoming/lineups
+
+      - name: Validate and store football data
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from datetime import date
+          import pandas as pd
+          import pandera.pandas as pa
+          import duckdb
+
+          raw = Path('incoming/fixtures')
+          summary = json.loads((raw / 'summary.json').read_text())
+          rows = []
+
+          for path in sorted(raw.glob('*.json')):
+              if path.name == 'summary.json':
+                  continue
+
+              data = json.loads(path.read_text(encoding='utf-8'))
+
+              for i, m in enumerate(data['matches']):
+                  date.fromisoformat(m['date'])
+                  score = m.get('score')
+                  ft = score.get('ft') if isinstance(score, dict) else None
+
+                  valid = (
+                      isinstance(ft, list)
+                      and len(ft) == 2
+                      and all(type(v) is int and v >= 0 for v in ft)
+                  )
+
+                  state = (
+                      'FT_FORMAT_OK' if valid else
+                      'MISSING_SCORE' if score is None else
+                      'UNVERIFIED'
+                  )
+
+                  rows.append({
+                      'league': path.stem,
+                      'row_no': i,
+                      'match_date': m['date'],
+                      'home': m['team1'],
+                      'away': m['team2'],
+                      'score_status': state,
+                      'home_goals': ft[0] if valid else None,
+                      'away_goals': ft[1] if valid else None,
+                      'raw_json': json.dumps(m, ensure_ascii=False)
+                  })
+
+          fixtures = pd.DataFrame(rows)
+
+          for c in ['home_goals', 'away_goals']:
+              fixtures[c] = pd.array(fixtures[c], dtype='Int64')
+
+          pa.DataFrameSchema({
+              'league': pa.Column(str),
+              'row_no': pa.Column(int),
+              'match_date': pa.Column(str),
+              'home': pa.Column(str, pa.Check.str_length(min_value=1)),
+              'away': pa.Column(str, pa.Check.str_length(min_value=1)),
+              'score_status': pa.Column(str, pa.Check.isin([
+                  'FT_FORMAT_OK',
+                  'MISSING_SCORE',
+                  'UNVERIFIED'
+              ]))
+          }).validate(fixtures)
+
+          assert (fixtures.home != fixtures.away).all()
+          assert not fixtures.duplicated(['league', 'row_no']).any()
+
+          lineup = json.loads(
+              Path('incoming/lineups/lineups.json').read_text(
+                  encoding='utf-8'
+              )
+          )
+
+          assert lineup['data_type'] == 'historical'
+          assert len(lineup['teams']) == 2
+          assert len({t['team_id'] for t in lineup['teams']}) == 2
+
+          players = []
+
+          for team in lineup['teams']:
+              xi = team['starting_xi']
+              assert len(xi) == len({p['player_id'] for p in xi}) == 11
+
+              for p in xi:
+                  players.append({
+                      'match_id': lineup['match_id'],
+                      'team_id': team['team_id'],
+                      'team_name': team['team_name'],
+                      'player_id': p['player_id'],
+                      'player_name': p['name'],
+                      'position': p['position']
+                  })
+
+          xi_df = pd.DataFrame(players)
+
+          pa.DataFrameSchema({
+              'match_id': pa.Column(int),
+              'team_id': pa.Column(int),
+              'player_id': pa.Column(int),
+              'player_name': pa.Column(str),
+              'position': pa.Column(str)
+          }).validate(xi_df)
+
+          out = Path('warehouse')
+          out.mkdir(exist_ok=True)
+
+          with duckdb.connect(str(out / 'football.duckdb')) as db:
+              db.register('fixtures_df', fixtures)
+              db.register('xi_df', xi_df)
+
+              db.execute(
+                  'CREATE TABLE fixtures AS SELECT * FROM fixtures_df'
+              )
+
+              db.execute(
+                  'CREATE TABLE historical_xi AS SELECT * FROM xi_df'
+              )
+
+              n = db.execute(
+                  'SELECT COUNT(*) FROM fixtures'
+              ).fetchone()[0]
+
+              n_ft = db.execute(
+                  "SELECT COUNT(*) FROM fixtures "
+                  "WHERE score_status='FT_FORMAT_OK'"
+              ).fetchone()[0]
+
+              n_xi = db.execute(
+                  'SELECT COUNT(*) FROM historical_xi'
+              ).fetchone()[0]
+
+          assert n == len(fixtures) == 2364
+          assert n_ft == 353
+          assert n_xi == 22
+
+          report = {
+              'fixtures': n,
+              'ft_format_ok': n_ft,
+              'unverified_scores': int(
+                  (fixtures.score_status == 'UNVERIFIED').sum()
+              ),
+              'duplicate_candidate_rows': int(
+                  fixtures.duplicated(
+                      ['league', 'match_date', 'home', 'away'],
+                      keep=False
+                  ).sum()
+              ),
+              'historical_xi_players': n_xi,
+              'sources': summary['leagues'],
+              'fixture_run_id': 51036110393,
+              'lineup_run_id': 51037720167
+          }
+
+          assert report['unverified_scores'] == 22
+
+          (out / 'validation.json').write_text(
+              json.dumps(report, indent=2),
+              encoding='utf-8'
+          )
+
+          print(json.dumps(report, indent=2))
+          print('DATABASE TEST: OK')
+          PY
+
+      - name: Save database
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-database
+          path: warehouse/
+          retention-days: 7
+          if-no-files-found: error
