@@ -1,0 +1,18 @@
+{
+  "fixture_run": "51036110393",
+  "lineup_run": "51037720167",
+  "database_run": "51038851445",
+  "scope": "historical research snapshot",
+  "files": {
+    "fixtures/de.1.json": "ecec914ac38bc0008ae9be2c4e2e2ec4d0c2773b774a93771ad6ab2bb5c20987",
+    "fixtures/en.1.json": "c4318c7dff7fe272e254eae70115290ec0b4f04b8423603b929865ee41e42430",
+    "fixtures/es.1.json": "c740ba01a4b3de3724a905379c871ecc1fcbc7a9a99cf94aac31b6f4aa7ee80c",
+    "fixtures/fr.1.json": "2020a698cc3a65eb9547075a5dcc7def5e3f75e9deab1b3a592b43b0f4243d4d",
+    "fixtures/it.1.json": "b11ff164cba50c56863843367a3d1a97e6c243c363ae161b672331bb5a429869",
+    "fixtures/nl.1.json": "0fd66aaa103f765146056bd4da3898f1a6fabe095e2ad41dfc3c9116fdcfa5da",
+    "fixtures/pt.1.json": "769263356227bede3afe9aff59eb7b1bf813ebd625ca3ae124e33ef54dbedd95",
+    "fixtures/summary.json": "3a7f3916fa783b7dcb5a5f66593525106ed4183a248e343dee3163191f4facc6",
+    "lineups.json": "736c940b0349b85b52f14c4094cc4e15a5970579b2709be8489f92a8d498f957",
+    "validation.json": "19509fce8ed3b0b380d8b41819547c0804daa6bddef9910f401a2af52f877692"
+  }
+}

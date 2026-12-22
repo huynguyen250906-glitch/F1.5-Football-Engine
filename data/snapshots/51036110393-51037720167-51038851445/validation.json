@@ -1,0 +1,56 @@
+{
+  "fixtures": 2364,
+  "ft_format_ok": 353,
+  "unverified_scores": 22,
+  "duplicate_candidate_rows": 0,
+  "historical_xi_players": 22,
+  "sources": {
+    "Premier League": {
+      "status": "OK",
+      "matches": 380,
+      "finished": 45,
+      "last_result": "2026-09-20"
+    },
+    "La Liga": {
+      "status": "OK",
+      "matches": 380,
+      "finished": 64,
+      "last_result": "2026-09-20"
+    },
+    "Bundesliga": {
+      "status": "OK",
+      "matches": 306,
+      "finished": 33,
+      "last_result": "2026-09-20"
+    },
+    "Serie A": {
+      "status": "OK",
+      "matches": 380,
+      "finished": 50,
+      "last_result": "2026-09-20"
+    },
+    "Ligue 1": {
+      "status": "OK",
+      "matches": 306,
+      "finished": 41,
+      "last_result": "2026-09-20"
+    },
+    "Eredivisie": {
+      "status": "OK",
+      "matches": 306,
+      "finished": 62,
+      "last_result": "2026-09-20"
+    },
+    "Primeira Liga": {
+      "status": "OK",
+      "matches": 306,
+      "finished": 58,
+      "last_result": "2026-09-20"
+    },
+    "Super Lig": {
+      "status": "MISSING_SOURCE"
+    }
+  },
+  "fixture_run_id": 51036110393,
+  "lineup_run_id": 51037720167
+}
