@@ -20,3 +20,5 @@ jobs:
           node-version: '22'
       - run: node tests/c20-core.test.mjs
       - run: node engine/verify-state.mjs
+      - run: node tests/run-contract.test.mjs
+      - run: node engine/check-legacy.mjs

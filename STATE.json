@@ -3,7 +3,7 @@
   "sport": "football",
   "champion": "F1.5",
   "challenger": null,
-  "deployment_status": "C20_STAGING_NOT_DEPLOYED",
+  "deployment_status": "FOUNDATION_CODE_AVAILABLE_NOT_PIPELINE_INTEGRATED",
   "last_archived_batch": "015",
   "postmortems": {
     "last_archived_update": "014/015",
@@ -77,5 +77,12 @@
   ],
   "base_commit": "4fa449a5d86eda6ec1aef2ebbd657b4d7fb9876d",
   "common_core_test_count": 38,
-  "status_note": "New staging state is a proposed authoritative entry point after approval and deployment; source policies preserved. Read references in order, no inference of latest history outside archived records."
+  "status_note": "Read STATE and pinned policy references first. Tested foundation, not wired into live data-to-prediction pipeline. Update state only from verified archive.",
+  "controls": {
+    "run_contract": "engine/run-contract.mjs",
+    "core": "engine/c20-core.mjs",
+    "legacy_audit": "ledger/legacy-audit.json",
+    "preflight_required_for_future_reports": true,
+    "automatic_pipeline_integration": false
+  }
 }
