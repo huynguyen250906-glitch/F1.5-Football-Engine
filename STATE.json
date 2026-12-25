@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "sport": "football",
+  "champion": "F1.5",
+  "challenger": null,
+  "deployment_status": "C20_STAGING_NOT_DEPLOYED",
+  "last_archived_batch": "015",
+  "postmortems": {
+    "last_archived_update": "014/015",
+    "open": "Historical disputes and incomplete provenance; exact pending count not verified",
+    "notes": "Do not double count Chelsea 014/015; Freiburg cards, Augsburg rules and Genoa pre-match freeze unresolved."
+  },
+  "grade": "U",
+  "model": {
+    "fitted": false,
+    "calibrated": false,
+    "validated": false,
+    "weights_changed": false
+  },
+  "rules": {
+    "automatic_base_minutes": 120,
+    "automatic_extension_minutes": 0,
+    "manual_scope": "no standalone automatic window applied to supplied fixtures; existing F1.5 source gates",
+    "defer_only_explicit": true,
+    "leagues": [
+      "Premier League",
+      "La Liga",
+      "Bundesliga",
+      "Serie A",
+      "Ligue 1",
+      "Super Lig",
+      "Eredivisie",
+      "Primeira Liga"
+    ],
+    "modules": "F00-F13, 30 criteria, 12 steps",
+    "markets": [
+      "goals",
+      "corners",
+      "cards"
+    ],
+    "confirmed_XI_gate": true,
+    "odds_source_weights": "KU/HAR/PLAY 50/25/25 only matching independent sources; AUTO/NO_KU no renormalization",
+    "group_legs": 3,
+    "group_limit": "ceil(N/5), distinct eligible fixtures, no force",
+    "output": [
+      "research markers",
+      "market coverage",
+      "group or explicit no group",
+      "limits",
+      "verified storage"
+    ],
+    "postmortem": "F1.5 UPDATE; W/HW/P/HL/L; preserve legacy definitions",
+    "no_paid_odds_api": true,
+    "scheduled_analysis": false
+  },
+  "references": [
+    {
+      "path": "MASTER.md",
+      "blob_sha": "14a65bcd38e8246c3a7d9978915aac637059210b"
+    },
+    {
+      "path": "OPERATING_PROTOCOL.md",
+      "blob_sha": "069a19dff5b76c2896f9d7fbd8f9749aff676878"
+    },
+    {
+      "path": "history_012_015.json",
+      "blob_sha": "791800573daa6eefe8c51f666df770d019cb40a2"
+    },
+    {
+      "path": "updates/2026-12-22_batches_014_015.json",
+      "blob_sha": "077a19eeff98e65a18249d2b6cb0be62ec3ca609"
+    },
+    {
+      "path": "manifest.json",
+      "blob_sha": "b7df1e354f5d71d64460817b1f5f8d26701448eb"
+    }
+  ],
+  "base_commit": "4fa449a5d86eda6ec1aef2ebbd657b4d7fb9876d",
+  "common_core_test_count": 38,
+  "status_note": "New staging state is a proposed authoritative entry point after approval and deployment; source policies preserved. Read references in order, no inference of latest history outside archived records."
+}
