@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {verifyResultIdentity,verifyQuoteIdentity} from "../engine/strict-evidence.mjs";
+const t={fixture_id:"one",sport:"football",league:"test",period:"FT",stat:"goals",kind:"handicap",side:"home",line:-.5,settlement_rule_id:"regulation"};
+const r={...t,status:"FINAL",source:"league",origin_group:"league",tier:"A",home:1,away:0};
+assert.equal(verifyResultIdentity([r],t).ok,true);
+assert.equal(verifyResultIdentity([{...r,fixture_id:"other"}],t).ok,false);
+assert.equal(verifyResultIdentity([{...r,period:"HT"}],t).ok,false);
+assert.equal(verifyResultIdentity([r],{...t,settlement_rule_id:null}).ok,false);
+const q={...t,source:"test",bookmaker:"test",observed_at:"2026-12-25T08:00:00Z",odds_format:"HK",odds:.95,source_kind:"observed_market",period_rule_verified:true,settlement_rule_verified:true};
+assert.equal(verifyQuoteIdentity(q,t,"2026-12-25T09:00:00Z").ok,true);
+assert.equal(verifyQuoteIdentity({...q,line:-1},t,"2026-12-25T09:00:00Z").ok,false);
+assert.equal(verifyQuoteIdentity(q,t,q.observed_at).ok,false);
+assert.equal(verifyQuoteIdentity({...q,fixture_id:"other"},t,"2026-12-25T09:00:00Z").ok,false);
+console.log(JSON.stringify({passed:8,failed:0}));

@@ -1,0 +1,26 @@
+name: C20 research integrity checks
+on:
+  push:
+    branches: ['c20/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/c20-core.test.mjs
+      - run: node engine/verify-state.mjs
+      - run: node tests/run-contract.test.mjs
+      - run: node engine/check-legacy.mjs
+      - run: node tests/strict-evidence.test.mjs
+      - run: node tests/archive-replay.test.mjs
