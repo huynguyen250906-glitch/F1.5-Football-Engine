@@ -22,3 +22,5 @@ jobs:
       - run: node engine/verify-state.mjs
       - run: node tests/run-contract.test.mjs
       - run: node engine/check-legacy.mjs
+      - run: node tests/strict-evidence.test.mjs
+      - run: node tests/archive-replay.test.mjs

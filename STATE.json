@@ -83,6 +83,8 @@
     "core": "engine/c20-core.mjs",
     "legacy_audit": "ledger/legacy-audit.json",
     "preflight_required_for_future_reports": true,
-    "automatic_pipeline_integration": false
+    "automatic_pipeline_integration": false,
+    "strict_identity": "engine/strict-evidence.mjs",
+    "archive_replay": "tests/archive-replay.test.mjs"
   }
 }

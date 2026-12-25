@@ -20,6 +20,7 @@ export function auditRun(report,state){
       markets.add(m.key);codes.set(m.code,{...m,fixture_id:f.id});
     }
     if(markets.size!==expected.length)fail("Market coverage incomplete");
+    if(state.sport==="basketball"&&expected.slice().sort().join(",")!==["FT-handicap","FT-total","HT-handicap","HT-total"].join(","))fail("Basketball must account for all four markets");
   }
   if(seen.size!==req.size)fail("Fixture coverage incomplete");
   const markers=new Map(),selected=new Set();
