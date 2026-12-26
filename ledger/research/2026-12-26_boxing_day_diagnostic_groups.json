@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "sport": "football",
+  "engine": "F1.5",
+  "record_type": "DIAGNOSTIC_GROUP_ADDENDUM",
+  "selection_clock_ict": "2026-12-26T19:54:48+07:00",
+  "source_path": "ledger/research/2026-12-26_boxing_day_O1_diagnostic.json",
+  "source_blob_sha": "66ed6d286b948e00f71ca80508978adc61c5db16",
+  "source_schedule": "https://www.premierleague.com/en/matches/premier-league/2026-27/matchweek-17",
+  "scope": "Six existing diagnostic markers only; Villa–Leeds excluded as scheduled kickoff passed.",
+  "groups": [
+    {
+      "id": "DG01",
+      "role": "DIAGNOSTIC_PRIORITY",
+      "legs": [
+        {
+          "id": "D02",
+          "fixture_id": "02",
+          "market_code": "02-yellow_cards_handicap",
+          "side": "home",
+          "line": -0.25,
+          "original_odds_hk": 0.97,
+          "role": "DIAGNOSTIC",
+          "grade": "U",
+          "count_in_primary": false,
+          "home": "Newcastle United",
+          "away": "Manchester City",
+          "kickoff_ict": "2026-12-27T03:00:00+07:00",
+          "settlement": "PENDING"
+        },
+        {
+          "id": "D05",
+          "fixture_id": "05",
+          "market_code": "05-goals_handicap",
+          "side": "away",
+          "line": -0.5,
+          "original_odds_hk": 0.87,
+          "role": "DIAGNOSTIC",
+          "grade": "U",
+          "count_in_primary": false,
+          "home": "Fulham",
+          "away": "Brighton & Hove Albion",
+          "kickoff_ict": "2026-12-26T22:00:00+07:00",
+          "settlement": "PENDING"
+        },
+        {
+          "id": "D06",
+          "fixture_id": "06",
+          "market_code": "06-corners_handicap",
+          "side": "home",
+          "line": -1.75,
+          "original_odds_hk": 0.96,
+          "role": "DIAGNOSTIC",
+          "grade": "U",
+          "count_in_primary": false,
+          "home": "Tottenham Hotspur",
+          "away": "AFC Bournemouth",
+          "kickoff_ict": "2026-12-26T22:00:00+07:00",
+          "settlement": "PENDING"
+        }
+      ],
+      "rationale": "Distinct hypotheses: discipline, team strength, home corners. Exploratory ordering, not validated probability ranking.",
+      "grade": "U",
+      "count_in_primary": false,
+      "settlement": "PENDING"
+    },
+    {
+      "id": "DG02",
+      "role": "DIAGNOSTIC_COMPARISON",
+      "legs": [
+        {
+          "id": "D01",
+          "fixture_id": "01",
+          "market_code": "01-corners_total",
+          "side": "under",
+          "line": 10.5,
+          "original_odds_hk": 1.05,
+          "role": "DIAGNOSTIC",
+          "grade": "U",
+          "count_in_primary": false,
+          "home": "Hull City",
+          "away": "Liverpool",
+          "kickoff_ict": "2026-12-27T00:30:00+07:00",
+          "settlement": "PENDING"
+        },
+        {
+          "id": "D04",
+          "fixture_id": "04",
+          "market_code": "04-goals_handicap",
+          "side": "away",
+          "line": 0.5,
+          "original_odds_hk": 0.98,
+          "role": "DIAGNOSTIC",
+          "grade": "U",
+          "count_in_primary": false,
+          "home": "Everton",
+          "away": "Sunderland",
+          "kickoff_ict": "2026-12-26T22:00:00+07:00",
+          "settlement": "PENDING"
+        },
+        {
+          "id": "D07",
+          "fixture_id": "07",
+          "market_code": "07-goals_handicap",
+          "side": "away",
+          "line": -0.75,
+          "original_odds_hk": 0.95,
+          "role": "DIAGNOSTIC",
+          "grade": "U",
+          "count_in_primary": false,
+          "home": "Ipswich Town",
+          "away": "Brentford",
+          "kickoff_ict": "2026-12-26T22:00:00+07:00",
+          "settlement": "PENDING"
+        }
+      ],
+      "rationale": "Remaining diagnostic markers, exploratory comparison; not randomized or a controlled experiment.",
+      "grade": "U",
+      "count_in_primary": false,
+      "settlement": "PENDING"
+    }
+  ],
+  "group_count": 2,
+  "primary_group_count": 0,
+  "validation": "Manual identity, disjoint fixtures, scheduled cutoff and cap checks passed; actual start, official XI, quote provenance and immutable official freeze gates not established.",
+  "settlement_policy": "At UPDATE, preserve each leg W/HW/P/HL/L or pending/invalid if evidence or rules not verified. Record group outcome separately: any verified L makes the combination loss only after resolving validity; all W full win; half outcomes and pushes retained distinctly, apply verified settlement rules, otherwise pending. No retroactive regrouping; no real-money transactions. Do not count this record as official primary performance or add new matches.",
+  "future_rule": "If >=3 usable diagnostic markers from different not-yet-started fixtures exist, form at least one diagnostic group subject to existing cap, separate from PRIMARY. Do not force if fewer than three usable markers, market identity conflict or unsupported line/rule. Preserve odds O1, no post-kickoff grouping; record group membership before scheduled kickoff. Official gates remain unchanged."
+}
