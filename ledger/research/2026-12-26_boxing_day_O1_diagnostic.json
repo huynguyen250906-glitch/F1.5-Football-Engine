@@ -1,0 +1,1155 @@
+{
+  "schema": 1,
+  "sport": "football",
+  "engine": "F1.5",
+  "mode": "manual",
+  "record_type": "DIAGNOSTIC_ONLY",
+  "grade": "U",
+  "observed_chat_minute_ict": "2026-12-26T19:25+07:00",
+  "review_clock_ict": "2026-12-26T19:27:24+07:00",
+  "state_blob_sha": "ea963846650c018e6e159a825bb1b773294ba6db",
+  "pinned_reference_check": "5/5 GitHub blob SHAs matched; not a local execution of verify-state.mjs",
+  "schedule_source": "https://www.premierleague.com/en/news/4713230",
+  "referee_source": "https://www.premierleague.com/es/news/4777690/premier-league-referee-appointments-matchweek-17-officials",
+  "requested": [
+    {
+      "id": "01",
+      "requested_markets": [
+        "goals_total",
+        "goals_handicap",
+        "corners_total",
+        "corners_handicap",
+        "yellow_cards_total",
+        "yellow_cards_handicap"
+      ],
+      "home": "Hull City",
+      "away": "Liverpool",
+      "kickoff_ict": "2026-12-27T00:30:00+07:00"
+    },
+    {
+      "id": "02",
+      "requested_markets": [
+        "goals_total",
+        "goals_handicap",
+        "corners_total",
+        "corners_handicap",
+        "yellow_cards_total",
+        "yellow_cards_handicap"
+      ],
+      "home": "Newcastle United",
+      "away": "Manchester City",
+      "kickoff_ict": "2026-12-27T03:00:00+07:00"
+    },
+    {
+      "id": "03",
+      "requested_markets": [
+        "goals_total",
+        "goals_handicap",
+        "corners_total",
+        "corners_handicap",
+        "yellow_cards_total",
+        "yellow_cards_handicap"
+      ],
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "kickoff_ict": "2026-12-26T19:30:00+07:00"
+    },
+    {
+      "id": "04",
+      "requested_markets": [
+        "goals_total",
+        "goals_handicap",
+        "corners_total",
+        "corners_handicap",
+        "yellow_cards_total",
+        "yellow_cards_handicap"
+      ],
+      "home": "Everton",
+      "away": "Sunderland",
+      "kickoff_ict": "2026-12-26T22:00:00+07:00"
+    },
+    {
+      "id": "05",
+      "requested_markets": [
+        "goals_total",
+        "goals_handicap",
+        "corners_total",
+        "corners_handicap",
+        "yellow_cards_total",
+        "yellow_cards_handicap"
+      ],
+      "home": "Fulham",
+      "away": "Brighton & Hove Albion",
+      "kickoff_ict": "2026-12-26T22:00:00+07:00"
+    },
+    {
+      "id": "06",
+      "requested_markets": [
+        "goals_total",
+        "goals_handicap",
+        "corners_total",
+        "corners_handicap",
+        "yellow_cards_total",
+        "yellow_cards_handicap"
+      ],
+      "home": "Tottenham Hotspur",
+      "away": "AFC Bournemouth",
+      "kickoff_ict": "2026-12-26T22:00:00+07:00"
+    },
+    {
+      "id": "07",
+      "requested_markets": [
+        "goals_total",
+        "goals_handicap",
+        "corners_total",
+        "corners_handicap",
+        "yellow_cards_total",
+        "yellow_cards_handicap"
+      ],
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "kickoff_ict": "2026-12-26T22:00:00+07:00"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "01",
+      "scope_status": "IN_SCOPE",
+      "xi_status": "NOT_VERIFIED_OFFICIAL",
+      "reference_method": "Simple arithmetic cross-average; goals/corners venue recent 8-10, cards yellow-only season; not fitted or calibrated",
+      "reference": {
+        "goals": [
+          1.55,
+          1.225
+        ],
+        "corners": [
+          4.2,
+          5.55
+        ],
+        "yellow_cards": [
+          2.53,
+          1.815
+        ]
+      },
+      "sources": [
+        "https://statbolt.app/football/match/hull-city-vs-liverpool-2026-12-26",
+        "https://blog.statsbench.com/hull-city-vs-liverpool-prediction-props-2026-12-26/",
+        "https://theanalyst.com/articles/hull-city-liverpool-prediction-premier-league-preview-12-2026",
+        "https://www.pinnacle.com/en/soccer/england-premier-league/hull-city-vs-liverpool/1642161568/",
+        "https://www.sportsgambler.com/betting-tips/football/hull-vs-liverpool-prediction-lineups-odds-2026-12-26/"
+      ],
+      "markets": [
+        {
+          "key": "goals_total",
+          "code": "01-goals_total",
+          "status": "NOT_READY",
+          "reason": "UNSUPPORTED_LINE_PRECISION",
+          "original_input": {
+            "line": 3.375,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.96,
+              "under": 0.99
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Under; unsupported eighth line"
+        },
+        {
+          "key": "goals_handicap",
+          "code": "01-goals_handicap",
+          "status": "NOT_READY",
+          "reason": "UNSUPPORTED_LINE_PRECISION",
+          "original_input": {
+            "line": null,
+            "home_line": 1.125,
+            "away_line": -1.125,
+            "original_odds_hk": {
+              "home": 0.9,
+              "away": 1.06
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Hull could keep margin small; unsupported eighth line"
+        },
+        {
+          "key": "corners_total",
+          "code": "01-corners_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 10.5,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.84,
+              "under": 1.05
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Under; venue sample only"
+        },
+        {
+          "key": "corners_handicap",
+          "code": "01-corners_handicap",
+          "status": "NOT_READY",
+          "reason": "SOURCE_SIGN_CONFLICT",
+          "original_input": {
+            "line": null,
+            "home_line": -2.5,
+            "away_line": 2.5,
+            "original_odds_hk": {
+              "home": 0.93,
+              "away": 0.97
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "REJECT: external market has opposite handicap signs"
+        },
+        {
+          "key": "yellow_cards_total",
+          "code": "01-yellow_cards_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 4,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.91,
+              "under": 0.98
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "No clear direction"
+        },
+        {
+          "key": "yellow_cards_handicap",
+          "code": "01-yellow_cards_handicap",
+          "status": "NOT_READY",
+          "reason": "SIGN_UNVERIFIED",
+          "original_input": {
+            "line": null,
+            "home_line": 0.75,
+            "away_line": -0.75,
+            "original_odds_hk": {
+              "home": 0.93,
+              "away": 0.97
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Unverified sign/settlement"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "scope_status": "IN_SCOPE",
+      "xi_status": "NOT_VERIFIED_OFFICIAL",
+      "reference_method": "Simple arithmetic cross-average; goals/corners venue recent 8-10, cards yellow-only season; not fitted or calibrated",
+      "reference": {
+        "goals": [
+          1.45,
+          1.55
+        ],
+        "corners": [
+          5.15,
+          5.45
+        ],
+        "yellow_cards": [
+          2.595,
+          1.815
+        ]
+      },
+      "sources": [
+        "https://statbolt.app/football/match/newcastle-united-vs-manchester-city-2026-12-26",
+        "https://blog.statsbench.com/newcastle-united-vs-manchester-city-prediction-props-2026-12-26/",
+        "https://theanalyst.com/articles/newcastle-vs-man-city-prediction-premier-league-preview-12-2026",
+        "https://nufc-v3-web-prod.stadion.io/en/news/match-officials-revealed-for-boxing-day-clash"
+      ],
+      "markets": [
+        {
+          "key": "goals_total",
+          "code": "02-goals_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 3,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.89,
+              "under": 1.07
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Balanced"
+        },
+        {
+          "key": "goals_handicap",
+          "code": "02-goals_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": 0,
+            "away_line": 0,
+            "original_odds_hk": {
+              "home": 0.88,
+              "away": 1.08
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Away slight"
+        },
+        {
+          "key": "corners_total",
+          "code": "02-corners_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 10,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.82,
+              "under": 1.08
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Over"
+        },
+        {
+          "key": "corners_handicap",
+          "code": "02-corners_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": -0.75,
+            "away_line": 0.75,
+            "original_odds_hk": {
+              "home": 0.93,
+              "away": 0.97
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Away +0.75"
+        },
+        {
+          "key": "yellow_cards_total",
+          "code": "02-yellow_cards_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 5,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.87,
+              "under": 1.02
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Referee higher but team sample below line"
+        },
+        {
+          "key": "yellow_cards_handicap",
+          "code": "02-yellow_cards_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": -0.25,
+            "away_line": 0.25,
+            "original_odds_hk": {
+              "home": 0.97,
+              "away": 0.93
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Home -0.25"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "scope_status": "IN_SCOPE",
+      "xi_status": "ANNOUNCED_NOT_FULLY_VERIFIED",
+      "reference_method": "Simple arithmetic cross-average; goals/corners venue recent 8-10, cards yellow-only season; not fitted or calibrated",
+      "reference": {
+        "goals": [
+          1.4,
+          1.15
+        ],
+        "corners": [
+          5.75,
+          4
+        ],
+        "yellow_cards": [
+          2.095,
+          2.375
+        ]
+      },
+      "sources": [
+        "https://statbolt.app/football/match/aston-villa-vs-leeds-united-2026-12-26",
+        "https://blog.statsbench.com/aston-villa-vs-leeds-united-prediction-props-2026-12-26/",
+        "https://www.avfc.co.uk/news/2026/december/24/prematch-team-news-for-leeds-encounter"
+      ],
+      "markets": [
+        {
+          "key": "goals_total",
+          "code": "03-goals_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 2.75,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 1.07,
+              "under": 0.89
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Under"
+        },
+        {
+          "key": "goals_handicap",
+          "code": "03-goals_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": -0.25,
+            "away_line": 0.25,
+            "original_odds_hk": {
+              "home": 0.91,
+              "away": 1.05
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Home slight"
+        },
+        {
+          "key": "corners_total",
+          "code": "03-corners_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 10,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 1,
+              "under": 0.89
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Balanced"
+        },
+        {
+          "key": "corners_handicap",
+          "code": "03-corners_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": -1,
+            "away_line": 1,
+            "original_odds_hk": {
+              "home": 0.96,
+              "away": 0.94
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Home -1"
+        },
+        {
+          "key": "yellow_cards_total",
+          "code": "03-yellow_cards_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 4.25,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.89,
+              "under": 1
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Mixed"
+        },
+        {
+          "key": "yellow_cards_handicap",
+          "code": "03-yellow_cards_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": 0.5,
+            "away_line": -0.5,
+            "original_odds_hk": {
+              "home": 0.86,
+              "away": 1.03
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Home +0.5 weak"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "scope_status": "IN_SCOPE",
+      "xi_status": "NOT_VERIFIED_OFFICIAL",
+      "reference_method": "Simple arithmetic cross-average; goals/corners venue recent 8-10, cards yellow-only season; not fitted or calibrated",
+      "reference": {
+        "goals": [
+          1.65,
+          1.4
+        ],
+        "corners": [
+          5.4,
+          3.8
+        ],
+        "yellow_cards": [
+          1.91,
+          1.94
+        ]
+      },
+      "sources": [
+        "https://statbolt.app/football/match/everton-vs-sunderland-2026-12-26",
+        "https://blog.statsbench.com/everton-vs-sunderland-prediction-props-2026-12-26/",
+        "https://www.safc.com/news/2026/december/24/preview--sunderland-travel-to-everton-on-boxing-day/",
+        "https://www.evertonfc.com/news/2026/december/24/garner-misses-out-as-everton-team-news-revealed-for-sunderland-clash/"
+      ],
+      "markets": [
+        {
+          "key": "goals_total",
+          "code": "04-goals_total",
+          "status": "NOT_READY",
+          "reason": "UNSUPPORTED_LINE_PRECISION",
+          "original_input": {
+            "line": 2.375,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.93,
+              "under": 1.03
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Mixed; unsupported eighth line"
+        },
+        {
+          "key": "goals_handicap",
+          "code": "04-goals_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": -0.5,
+            "away_line": 0.5,
+            "original_odds_hk": {
+              "home": 0.97,
+              "away": 0.98
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Away +0.5 research hypothesis"
+        },
+        {
+          "key": "corners_total",
+          "code": "04-corners_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 9.5,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 1,
+              "under": 0.89
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Under slight"
+        },
+        {
+          "key": "corners_handicap",
+          "code": "04-corners_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": -1.75,
+            "away_line": 1.75,
+            "original_odds_hk": {
+              "home": 0.97,
+              "away": 0.93
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Close to line"
+        },
+        {
+          "key": "yellow_cards_total",
+          "code": "04-yellow_cards_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 4.25,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 1.04,
+              "under": 0.85
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Under weak"
+        },
+        {
+          "key": "yellow_cards_handicap",
+          "code": "04-yellow_cards_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": 0.25,
+            "away_line": -0.25,
+            "original_odds_hk": {
+              "home": 1.02,
+              "away": 0.87
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Balanced"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "scope_status": "IN_SCOPE",
+      "xi_status": "NOT_VERIFIED_OFFICIAL",
+      "reference_method": "Simple arithmetic cross-average; goals/corners venue recent 8-10, cards yellow-only season; not fitted or calibrated",
+      "reference": {
+        "goals": [
+          1.15,
+          1.25
+        ],
+        "corners": [
+          5.25,
+          4.6
+        ],
+        "yellow_cards": [
+          1.72,
+          1.75
+        ]
+      },
+      "sources": [
+        "https://statbolt.app/football/match/fulham-vs-brighton-and-hove-albion-2026-12-26",
+        "https://blog.statsbench.com/fulham-vs-brighton-and-hove-albion-prediction-props-2026-12-26/",
+        "https://www.fulhamfc.com/news/2026/december/24/matchday-preview-brighton/",
+        "https://stake.com/sports/soccer/england/premier-league/1798297200000-fulham-brighton"
+      ],
+      "markets": [
+        {
+          "key": "goals_total",
+          "code": "05-goals_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 2.5,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.88,
+              "under": 1.08
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Balanced"
+        },
+        {
+          "key": "goals_handicap",
+          "code": "05-goals_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": 0.5,
+            "away_line": -0.5,
+            "original_odds_hk": {
+              "home": 1.09,
+              "away": 0.87
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Away -0.5"
+        },
+        {
+          "key": "corners_total",
+          "code": "05-corners_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 10,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 1.07,
+              "under": 0.83
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Balanced"
+        },
+        {
+          "key": "corners_handicap",
+          "code": "05-corners_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": 0.75,
+            "away_line": -0.75,
+            "original_odds_hk": {
+              "home": 0.88,
+              "away": 1.01
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Home +0.75 venue sample"
+        },
+        {
+          "key": "yellow_cards_total",
+          "code": "05-yellow_cards_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 3.75,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.95,
+              "under": 0.95
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Referee conflict"
+        },
+        {
+          "key": "yellow_cards_handicap",
+          "code": "05-yellow_cards_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": 0.25,
+            "away_line": -0.25,
+            "original_odds_hk": {
+              "home": 0.93,
+              "away": 0.97
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Balanced"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "scope_status": "IN_SCOPE",
+      "xi_status": "NOT_VERIFIED_OFFICIAL",
+      "reference_method": "Simple arithmetic cross-average; goals/corners venue recent 8-10, cards yellow-only season; not fitted or calibrated",
+      "reference": {
+        "goals": [
+          1.5,
+          1.25
+        ],
+        "corners": [
+          6.6,
+          3.85
+        ],
+        "yellow_cards": [
+          1.845,
+          2.19
+        ]
+      },
+      "sources": [
+        "https://statbolt.app/football/match/tottenham-hotspur-vs-bournemouth-2026-12-26",
+        "https://blog.statsbench.com/tottenham-hotspur-vs-afc-bournemouth-prediction-props-2026-12-26/",
+        "https://www.tottenhamhotspur.com/news/1272201/spurs-vs-afc-bournemouth-how-to-watch-team-news-kit-colours-key-information",
+        "https://www.sportsgambler.com/betting-tips/football/tottenham-vs-bournemouth-prediction-lineups-odds-2026-12-26/"
+      ],
+      "markets": [
+        {
+          "key": "goals_total",
+          "code": "06-goals_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 2.75,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.96,
+              "under": 0.99
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Balanced"
+        },
+        {
+          "key": "goals_handicap",
+          "code": "06-goals_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": -0.25,
+            "away_line": 0.25,
+            "original_odds_hk": {
+              "home": 1.02,
+              "away": 0.94
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Balanced"
+        },
+        {
+          "key": "corners_total",
+          "code": "06-corners_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 10.5,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.95,
+              "under": 0.95
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Balanced"
+        },
+        {
+          "key": "corners_handicap",
+          "code": "06-corners_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": -1.75,
+            "away_line": 1.75,
+            "original_odds_hk": {
+              "home": 0.96,
+              "away": 0.94
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Home -1.75 venue sample; seasonal baseline margin 0.69"
+        },
+        {
+          "key": "yellow_cards_total",
+          "code": "06-yellow_cards_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 4.25,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 1,
+              "under": 0.89
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Under weak"
+        },
+        {
+          "key": "yellow_cards_handicap",
+          "code": "06-yellow_cards_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": 0.5,
+            "away_line": -0.5,
+            "original_odds_hk": {
+              "home": 1.04,
+              "away": 0.85
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Away slightly higher cards"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "scope_status": "IN_SCOPE",
+      "xi_status": "NOT_VERIFIED_OFFICIAL",
+      "reference_method": "Simple arithmetic cross-average; goals/corners venue recent 8-10, cards yellow-only season; not fitted or calibrated",
+      "reference": {
+        "goals": [
+          1.15,
+          1.7
+        ],
+        "corners": [
+          4.7,
+          4.55
+        ],
+        "yellow_cards": [
+          2.13,
+          1.94
+        ]
+      },
+      "sources": [
+        "https://statbolt.app/football/match/ipswich-town-vs-brentford-2026-12-26",
+        "https://blog.statsbench.com/ipswich-town-vs-brentford-prediction-props-2026-12-26/",
+        "https://www.brentfordfc.com/en/news/match-previews-ipswich-town-v-brentford-premier-league-26-12-2026"
+      ],
+      "markets": [
+        {
+          "key": "goals_total",
+          "code": "07-goals_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 3,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.92,
+              "under": 1.04
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Near line"
+        },
+        {
+          "key": "goals_handicap",
+          "code": "07-goals_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": 0.75,
+            "away_line": -0.75,
+            "original_odds_hk": {
+              "home": 1.01,
+              "away": 0.95
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Away -0.75"
+        },
+        {
+          "key": "corners_total",
+          "code": "07-corners_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 9.5,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 0.82,
+              "under": 1.08
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Under slight"
+        },
+        {
+          "key": "corners_handicap",
+          "code": "07-corners_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": 1,
+            "away_line": -1,
+            "original_odds_hk": {
+              "home": 1.01,
+              "away": 0.88
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Home +1"
+        },
+        {
+          "key": "yellow_cards_total",
+          "code": "07-yellow_cards_total",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": 4.5,
+            "home_line": null,
+            "away_line": null,
+            "original_odds_hk": {
+              "over": 1.05,
+              "under": 0.84
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Under"
+        },
+        {
+          "key": "yellow_cards_handicap",
+          "code": "07-yellow_cards_handicap",
+          "status": "DIAGNOSTIC",
+          "reason": "NO_VERIFIED_PRIMARY_GATE",
+          "original_input": {
+            "line": null,
+            "home_line": 0,
+            "away_line": 0,
+            "original_odds_hk": {
+              "home": 0.99,
+              "away": 0.91
+            },
+            "period": "FT_ASSUMED_NOT_VERIFIED",
+            "source": "User supplied; exact bookmaker timestamp and settlement rule not verified"
+          },
+          "analysis": "Balanced"
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "id": "D01",
+      "fixture_id": "01",
+      "market_code": "01-corners_total",
+      "side": "under",
+      "line": 10.5,
+      "original_odds_hk": 1.05,
+      "role": "DIAGNOSTIC",
+      "grade": "U",
+      "count_in_primary": false
+    },
+    {
+      "id": "D02",
+      "fixture_id": "02",
+      "market_code": "02-yellow_cards_handicap",
+      "side": "home",
+      "line": -0.25,
+      "original_odds_hk": 0.97,
+      "role": "DIAGNOSTIC",
+      "grade": "U",
+      "count_in_primary": false
+    },
+    {
+      "id": "D04",
+      "fixture_id": "04",
+      "market_code": "04-goals_handicap",
+      "side": "away",
+      "line": 0.5,
+      "original_odds_hk": 0.98,
+      "role": "DIAGNOSTIC",
+      "grade": "U",
+      "count_in_primary": false
+    },
+    {
+      "id": "D05",
+      "fixture_id": "05",
+      "market_code": "05-goals_handicap",
+      "side": "away",
+      "line": -0.5,
+      "original_odds_hk": 0.87,
+      "role": "DIAGNOSTIC",
+      "grade": "U",
+      "count_in_primary": false
+    },
+    {
+      "id": "D06",
+      "fixture_id": "06",
+      "market_code": "06-corners_handicap",
+      "side": "home",
+      "line": -1.75,
+      "original_odds_hk": 0.96,
+      "role": "DIAGNOSTIC",
+      "grade": "U",
+      "count_in_primary": false
+    },
+    {
+      "id": "D07",
+      "fixture_id": "07",
+      "market_code": "07-goals_handicap",
+      "side": "away",
+      "line": -0.75,
+      "original_odds_hk": 0.95,
+      "role": "DIAGNOSTIC",
+      "grade": "U",
+      "count_in_primary": false
+    }
+  ],
+  "groups": [],
+  "no_group_reason": "No PRIMARY eligible; confirmed XI, strict quote provenance, freeze gate not satisfied; Villa near kickoff; no forced group.",
+  "limitations": [
+    "No actual HAR or PLAY execution, no 50/25/25 calculation",
+    "No independently verified same-time same-line complete odds set",
+    "No fitted models, no calibration or probability published",
+    "No event-level game-state pipeline or complete current XI",
+    "No change to MASTER, weights, historical records or STATE counts",
+    "No automatic two-hour window applied to manual input",
+    "No odds API"
+  ],
+  "primary_count": 0,
+  "counts": {
+    "requested_fixtures": 7,
+    "requested_markets": 42,
+    "diagnostic_markers": 6,
+    "groups": 0
+  },
+  "new_100_match_count": 0,
+  "coverage_check": "7 fixtures, 42 markets, 6 distinct diagnostic markers; no group; manual coverage sanity check only"
+}
