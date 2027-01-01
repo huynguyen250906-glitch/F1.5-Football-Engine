@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "engine": "F1.5",
+  "milestone": "M01",
+  "scope": "REVIEW_ONLY_CHRONOLOGICAL_BENCHMARK",
+  "grade": "U",
+  "weights_changed": false,
+  "dataset": "English Premier League 2024/25",
+  "strict_prior_date_only": true,
+  "warmup_matches": 100,
+  "prior_strength_k": 10.0,
+  "holdout_matches_evaluated": 280,
+  "unshrunk_venue_poisson": {
+    "mae_total": 1.3021,
+    "mae_margin": 1.4412,
+    "brier_o25": 0.242755,
+    "log_loss_o25": 0.6783,
+    "ece_o25": 0.010436
+  },
+  "m01_eb_shrunk_poisson": {
+    "mae_total": 1.2892,
+    "mae_margin": 1.4575,
+    "brier_o25": 0.242368,
+    "log_loss_o25": 0.67775,
+    "ece_o25": 0.029779
+  },
+  "delta_m01_minus_unshrunk": {
+    "mae_total": -0.0129,
+    "mae_margin": 0.0163,
+    "brier_o25": -0.000387,
+    "log_loss_o25": -0.00055,
+    "ece_o25": 0.019343
+  },
+  "m01_improves_all_five_metrics": false
+}
