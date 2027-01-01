@@ -1,7 +1,7 @@
 """F1.5 Milestone M01 — End-to-End Diagnostic Replay Runner (REVIEW_ONLY).
 
-Executes F00 pre-lock market guard and M01 diagnostic guards (LR-01, LR-06, LR-08, LR-10)
-against archived batch JSON files and outputs a deterministic audit report.
+Executes F00 pre-lock market guard, F02 official XI gate (LR-03), settlement rule gate (LR-10),
+and M01 diagnostic guards (LR-01, LR-06, LR-08, LR-10) against archived batch JSON files.
 """
 
 from __future__ import annotations
@@ -12,6 +12,10 @@ from pathlib import Path
 from typing import Any, Dict
 
 from engine.f00_market_guard import validate_prelock_batch
+from engine.f02_xi_and_settlement_gate import (
+    evaluate_prelock_xi_gate,
+    evaluate_settlement_rule_gate,
+)
 from engine.f15_diagnostics_v2 import (
     classify_yellow_card_cohort,
     empirical_bayes_shrink,
@@ -31,12 +35,24 @@ def run_m01_batch_audit(diagnostic_path: Path) -> Dict[str, Any]:
         sources=["USER_O1", "OFFICIAL_MANUAL"],
     )
 
+    xi_gates = []
     lr01_shrunk = []
     lr06_corner_under_checks = []
     for fx in fixtures:
         ref = fx.get("ref") or {}
         o1 = fx.get("o1") or {}
-        fid = fx.get("id")
+        fid = str(fx.get("id"))
+        xi_res = evaluate_prelock_xi_gate(
+            fixture_id=fid,
+            home_xi=fx.get("home_xi"),
+            away_xi=fx.get("away_xi"),
+            xi_status=str(fx.get("xi_status", "OFF")),
+            published_at_iso=fx.get("xi_published_at_iso"),
+            lock_time_iso=lock_iso,
+            kickoff_iso=str(fx.get("kickoff_iso", "2026-12-31T02:30:00+07:00")),
+        )
+        xi_gates.append(xi_res.__dict__)
+
         if "g_tot_v" in ref and "g_tot_s" in ref:
             lr01_shrunk.append(
                 {
@@ -68,6 +84,13 @@ def run_m01_batch_audit(diagnostic_path: Path) -> Dict[str, Any]:
         ratio_limit=1.5,
     )
     lr10_pure_y = classify_yellow_card_cohort("fotmob_pure_y", second_yellow_red_occurred=True)
+    lr10_settlement_gate = evaluate_settlement_rule_gate(
+        fixture_id="02",
+        market="y_tot",
+        bookmaker_rule_id=None,
+        second_yellow_occurred=True,
+        official_provider_verified=False,
+    )
 
     return {
         "batch_id": data.get("batch_id"),
@@ -83,10 +106,16 @@ def run_m01_batch_audit(diagnostic_path: Path) -> Dict[str, Any]:
                 r for r in f00_report["results"] if r["status"] != "OK"
             ],
         },
+        "f02_xi_gate_summary": {
+            "total_fixtures": len(xi_gates),
+            "official_verified_count": sum(1 for x in xi_gates if x["eligible_for_primary"]),
+            "blocked_from_primary_count": sum(1 for x in xi_gates if not x["eligible_for_primary"]),
+        },
         "lr01_venue_shrinkage_sample": lr01_shrunk,
         "lr06_corner_under_guard": lr06_corner_under_checks,
         "lr08_corner_margin_quarantine": lr08_status,
         "lr10_yellow_cohort_check": lr10_pure_y,
+        "lr10_settlement_gate_sample": lr10_settlement_gate,
     }
 
 
