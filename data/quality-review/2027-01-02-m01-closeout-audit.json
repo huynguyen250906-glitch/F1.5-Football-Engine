@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "engine": "F1.5",
+  "milestone": "M01",
+  "scope": "REVIEW_ONLY_M01_CLOSEOUT_AUDIT",
+  "grade": "U",
+  "weights_changed": false,
+  "primary_count_added": 0,
+  "auto_merge_forbidden": true,
+  "requires_explicit_owner_merge": true,
+  "manifest_integrity": {
+    "total_pinned": 6,
+    "matched_count": 6,
+    "all_matched": true
+  },
+  "state_integrity": {
+    "total_references": 5,
+    "matched_count": 5,
+    "all_matched": true,
+    "all_invariants_valid": true
+  },
+  "modules_verified": {
+    "count": 8,
+    "total": 8,
+    "all_present": true
+  },
+  "artifacts_verified": {
+    "count": 4,
+    "total": 4,
+    "all_present": true
+  },
+  "artifact_invariants": {
+    "policy_grade_U": true,
+    "policy_weights_changed_false": true,
+    "policy_primary_count_zero": true,
+    "g_bench_grade_U": true,
+    "g_ablation_grade_U": true,
+    "cy_bench_grade_U": true
+  },
+  "g_c_y_summary": {
+    "g_model_multiseason_holdout_n": 900,
+    "g_model_baseline_ece": 0.058185,
+    "g_model_m01_decoupled_ece": 0.028202,
+    "g_model_m01_decoupled_brier": 0.241721,
+    "c_model_n": 8,
+    "c_model_nb2_beats_poisson_log_loss": true,
+    "y_model_n": 7,
+    "y_model_pure_y_beats_all_cards_mae": true
+  },
+  "all_gates_passed": true,
+  "ready_for_owner_merge_review": true
+}
