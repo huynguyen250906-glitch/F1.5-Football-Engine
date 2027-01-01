@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "engine": "F1.5",
+  "milestone": "M01",
+  "scope": "REVIEW_ONLY_CY_DIAGNOSTIC_BENCHMARK",
+  "grade": "U",
+  "weights_changed": false,
+  "batch_id": "2026-12-31-mixed-manual-O1",
+  "c_model_corners": {
+    "n_fixtures": 8,
+    "n_non_push_binary": 8,
+    "corner_alpha_nb2": 0.08,
+    "mae_season_ref": 3.02,
+    "mae_o1_market": 2.75,
+    "poisson_brier": 0.313544,
+    "nb2_brier": 0.304716,
+    "poisson_log_loss": 0.826603,
+    "nb2_log_loss": 0.806835,
+    "nb2_beats_poisson_log_loss": true
+  },
+  "y_model_yellow_cards": {
+    "n_fixtures": 7,
+    "n_non_push_binary": 7,
+    "yellow_alpha_nb2": 0.12,
+    "mae_fotmob_pure_y": 1.2771,
+    "mae_o1_market": 1.3571,
+    "mae_all_cards": 1.5857,
+    "pure_y_nb2_brier": 0.245156,
+    "all_cards_nb2_brier": 0.286518,
+    "pure_y_nb2_log_loss": 0.682631,
+    "all_cards_nb2_log_loss": 0.76705,
+    "pure_y_beats_all_cards_mae": true
+  },
+  "note": "Small-sample diagnostic check (n=7-8); descriptive only, not out-of-sample validation."
+}
