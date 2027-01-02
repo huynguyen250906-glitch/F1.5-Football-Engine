@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "engine": "F1.5",
+  "milestone": "M01",
+  "scope": "REVIEW_ONLY_AH_QUARTER_LINE_900_BENCHMARK",
+  "grade": "U",
+  "weights_changed": false,
+  "primary_count_added": 0,
+  "total_holdout_matches": 900,
+  "rho_dc": -0.08,
+  "markets": {
+    "ah_home_0.0_dnb": {
+      "n_non_push": 678,
+      "baseline_brier": 0.211255,
+      "m01_dc_brier": 0.208725,
+      "brier_delta": -0.00253,
+      "baseline_binary_log_loss": 0.611002,
+      "m01_dc_binary_log_loss": 0.605255,
+      "log_loss_delta": -0.005747,
+      "m01_beats_baseline_brier": true,
+      "m01_beats_baseline_log_loss": true
+    },
+    "ah_home_-0.5": {
+      "n_non_push": 900,
+      "baseline_brier": 0.22471,
+      "m01_dc_brier": 0.223741,
+      "brier_delta": -0.000969,
+      "baseline_binary_log_loss": 0.640221,
+      "m01_dc_binary_log_loss": 0.636729,
+      "log_loss_delta": -0.003492,
+      "m01_beats_baseline_brier": true,
+      "m01_beats_baseline_log_loss": true
+    },
+    "total_over_2.25": {
+      "n_non_push": 900,
+      "baseline_brier": 0.188258,
+      "m01_dc_brier": 0.182357,
+      "brier_delta": -0.005901,
+      "baseline_binary_log_loss": 0.584395,
+      "m01_dc_binary_log_loss": 0.569552,
+      "log_loss_delta": -0.014843,
+      "m01_beats_baseline_brier": true,
+      "m01_beats_baseline_log_loss": true
+    },
+    "total_over_2.5": {
+      "n_non_push": 900,
+      "baseline_brier": 0.247216,
+      "m01_dc_brier": 0.241721,
+      "brier_delta": -0.005495,
+      "baseline_binary_log_loss": 0.687716,
+      "m01_dc_binary_log_loss": 0.676364,
+      "log_loss_delta": -0.011352,
+      "m01_beats_baseline_brier": true,
+      "m01_beats_baseline_log_loss": true
+    },
+    "total_over_2.75": {
+      "n_non_push": 900,
+      "baseline_brier": 0.211347,
+      "m01_dc_brier": 0.20545,
+      "brier_delta": -0.005897,
+      "baseline_binary_log_loss": 0.698784,
+      "m01_dc_binary_log_loss": 0.689598,
+      "log_loss_delta": -0.009186,
+      "m01_beats_baseline_brier": true,
+      "m01_beats_baseline_log_loss": true
+    }
+  },
+  "all_5_markets_beat_baseline_brier": true,
+  "all_5_markets_beat_baseline_log_loss": true
+}

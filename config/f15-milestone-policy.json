@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "sport": "football",
+  "engine": "F1.5",
+  "active_grade": "U",
+  "milestone_id": "M01",
+  "milestone_date_ict": "2027-01-01",
+  "last_active_engine_change_batch": "Batch 008 (F1.4 -> F1.5, 2026-12)",
+  "batches_elapsed_since_last_engine_change": 13,
+  "diagnostic_matches_audited_through_m01": 27,
+  "revision_cadence_policy": {
+    "min_batches_between_revisions": 10,
+    "max_batches_between_revisions": 15,
+    "trigger_condition": "Propose structured engine revision to project owner after 10-15 new batches when accumulated recurring issues justify intervention",
+    "auto_promote_forbidden": true,
+    "requires_owner_approval": true,
+    "next_scheduled_review_window": "M01 + 10 to 15 batches (Batch 24 to Batch 28 cumulative)"
+  },
+  "m01_fixes_implemented_review_only": [
+    "F00_MARKET_GUARD_M01 (engine/f00_market_guard.py): sign-inversion anomaly detector, quarter-line validator, retroactive-lock blocker, prohibited-source guard",
+    "LR-01 Empirical Bayes venue shrinkage (engine/f15_diagnostics_v2.py)",
+    "LR-04 Exponential recency-decay estimator (engine/f15_diagnostics_v2.py)",
+    "LR-06 Game-state volatility guard for Corner Unders (engine/f15_diagnostics_v2.py)",
+    "LR-08 Corner margin allocation quarantine rule (engine/f15_diagnostics_v2.py)",
+    "LR-10 Strict FotMob pure-Y cohort isolation & 2nd-yellow dispute tagging (engine/f15_diagnostics_v2.py)"
+  ],
+  "invariants_preserved": {
+    "main_branch_immutable": true,
+    "grade_remains_U": true,
+    "weights_changed": false,
+    "primary_count_added": 0,
+    "no_the_odds_api": true,
+    "no_b144_mixing": true
+  }
+}

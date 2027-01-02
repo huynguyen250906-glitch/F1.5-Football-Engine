@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "engine": "F1.5",
+  "milestone": "M01",
+  "scope": "REVIEW_ONLY_MULTISEASON_ABLATION",
+  "grade": "U",
+  "weights_changed": false,
+  "strict_prior_date_only": true,
+  "season_isolated": true,
+  "params": {
+    "warmup_matches": 80,
+    "k_total": 10.0,
+    "k_margin": 4.0
+  },
+  "total_holdout_matches": 900,
+  "per_season": [
+    {
+      "dataset": "English Premier League 2023/24",
+      "holdout_matches": 300,
+      "metrics": {
+        "baseline_unshrunk_venue": {
+          "mae_total": 1.3707,
+          "mae_margin": 1.4635,
+          "brier_o25": 0.237702,
+          "log_loss_o25": 0.668245,
+          "ece_o25": 0.077184
+        },
+        "m01_uniform_eb_k10": {
+          "mae_total": 1.3442,
+          "mae_margin": 1.5143,
+          "brier_o25": 0.229856,
+          "log_loss_o25": 0.652221,
+          "ece_o25": 0.045624
+        },
+        "m01_decoupled_att_def": {
+          "mae_total": 1.3442,
+          "mae_margin": 1.4464,
+          "brier_o25": 0.229856,
+          "log_loss_o25": 0.652221,
+          "ece_o25": 0.045624
+        }
+      }
+    },
+    {
+      "dataset": "English Premier League 2024/25",
+      "holdout_matches": 300,
+      "metrics": {
+        "baseline_unshrunk_venue": {
+          "mae_total": 1.2919,
+          "mae_margin": 1.4126,
+          "brier_o25": 0.243963,
+          "log_loss_o25": 0.680874,
+          "ece_o25": 0.015762
+        },
+        "m01_uniform_eb_k10": {
+          "mae_total": 1.2783,
+          "mae_margin": 1.4169,
+          "brier_o25": 0.242502,
+          "log_loss_o25": 0.678026,
+          "ece_o25": 0.020447
+        },
+        "m01_decoupled_att_def": {
+          "mae_total": 1.2783,
+          "mae_margin": 1.4208,
+          "brier_o25": 0.242502,
+          "log_loss_o25": 0.678026,
+          "ece_o25": 0.020447
+        }
+      }
+    },
+    {
+      "dataset": "English Premier League 2025/26",
+      "holdout_matches": 300,
+      "metrics": {
+        "baseline_unshrunk_venue": {
+          "mae_total": 1.2881,
+          "mae_margin": 1.2117,
+          "brier_o25": 0.259984,
+          "log_loss_o25": 0.71403,
+          "ece_o25": 0.081609
+        },
+        "m01_uniform_eb_k10": {
+          "mae_total": 1.2699,
+          "mae_margin": 1.2243,
+          "brier_o25": 0.252805,
+          "log_loss_o25": 0.698845,
+          "ece_o25": 0.036573
+        },
+        "m01_decoupled_att_def": {
+          "mae_total": 1.2699,
+          "mae_margin": 1.2332,
+          "brier_o25": 0.252805,
+          "log_loss_o25": 0.698845,
+          "ece_o25": 0.036573
+        }
+      }
+    }
+  ],
+  "pooled_epl_metrics": {
+    "baseline_unshrunk_venue": {
+      "mae_total": 1.3169,
+      "mae_margin": 1.3626,
+      "brier_o25": 0.247216,
+      "log_loss_o25": 0.687716,
+      "ece_o25": 0.058185
+    },
+    "m01_uniform_eb_k10": {
+      "mae_total": 1.2975,
+      "mae_margin": 1.3852,
+      "brier_o25": 0.241721,
+      "log_loss_o25": 0.676364,
+      "ece_o25": 0.028202
+    },
+    "m01_decoupled_att_def": {
+      "mae_total": 1.2975,
+      "mae_margin": 1.3668,
+      "brier_o25": 0.241721,
+      "log_loss_o25": 0.676364,
+      "ece_o25": 0.028202
+    }
+  }
+}

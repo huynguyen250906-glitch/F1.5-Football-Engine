@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "engine": "F1.5",
+  "milestone": "M01",
+  "scope": "REVIEW_ONLY_5BATCH_LONGITUDINAL_REPLAY",
+  "grade": "U",
+  "weights_changed": false,
+  "primary_count_added": 0,
+  "batches_included": 5,
+  "total_fixtures": 27,
+  "per_batch_fixture_counts": {
+    "2026-12-26-boxing-day": 7,
+    "2026-12-27-manual-O1": 4,
+    "2026-12-29-primeira-liga": 3,
+    "2026-12-30-mixed-manual-O1": 5,
+    "2026-12-31-mixed-manual-O1": 8
+  },
+  "pooled_g_model_goals": {
+    "n_paired": 27,
+    "n_non_push_binary": 26,
+    "nb2_alpha": 0.0,
+    "mae_reference": 1.2613,
+    "mae_o1_market": 1.2269,
+    "poisson_brier": 0.28138,
+    "nb2_brier": 0.28138,
+    "poisson_log_loss": 0.760929,
+    "nb2_log_loss": 0.760929,
+    "nb2_beats_poisson_log_loss": false
+  },
+  "pooled_c_model_corners": {
+    "n_paired": 27,
+    "n_non_push_binary": 24,
+    "nb2_alpha": 0.08,
+    "mae_reference": 2.417,
+    "mae_o1_market": 2.3333,
+    "poisson_brier": 0.254966,
+    "nb2_brier": 0.248627,
+    "poisson_log_loss": 0.704373,
+    "nb2_log_loss": 0.691184,
+    "nb2_beats_poisson_log_loss": true
+  },
+  "pooled_y_model_yellow_cards": {
+    "n_paired": 20,
+    "n_non_push_binary": 19,
+    "nb2_alpha": 0.12,
+    "mae_reference": 1.4834,
+    "mae_o1_market": 1.4875,
+    "poisson_brier": 0.251652,
+    "nb2_brier": 0.249692,
+    "poisson_log_loss": 0.700782,
+    "nb2_log_loss": 0.695803,
+    "nb2_beats_poisson_log_loss": true
+  },
+  "note": "Pooled 5-batch (27-match) REVIEW_ONLY diagnostic replay across manual O1 cohorts; descriptive audit only, not Grade promotion."
+}

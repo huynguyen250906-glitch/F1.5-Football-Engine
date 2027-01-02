@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "engine": "F1.5",
+  "sport": "football",
+  "status": "DIAGNOSTIC_UPDATE_COMPLETE_PENDING_OFFICIAL_RULES",
+  "record_type": "POST_MATCH_UPDATE_U01_U12",
+  "recorded_at_ict": "2026-12-31T06:15:00+07:00",
+  "batch_id": "2026-12-31-mixed-manual-O1",
+  "original_diagnostic_file": "data/quality-review/2026-12-31-mixed-manual-O1-diagnostic.json",
+  "primary_count": 0,
+  "verified_settlements": 0,
+  "weights_changed": false,
+  "version_changed": false,
+  "grade": "U",
+  "prediction_ready": false,
+  "results": [
+    {"id": "01", "match": "Fulham - Arsenal", "ft": [1, 2], "ht": [1, 2], "xg": [0.91, 1.95], "corners": [1, 5], "yellows": [1, 1], "reds": [0, 0]},
+    {"id": "02", "match": "Coventry City - Brentford", "ft": [1, 3], "ht": [1, 2], "xg": [1.08, 2.56], "corners": [2, 9], "yellows": [1, 1], "reds": [1, 0], "note": "Onyeka 66' 2nd yellow/red"},
+    {"id": "03", "match": "Manchester United - Sunderland", "ft": [2, 0], "ht": [1, 0], "xg": [1.25, 0.74], "corners": [1, 5], "yellows": [5, 2], "reds": [0, 0]},
+    {"id": "04", "match": "Newcastle United - Nottingham Forest", "ft": [2, 2], "ht": [2, 0], "xg": [1.68, 2.60], "corners": [10, 9], "yellows": [2, 2], "reds": [1, 0], "note": "Burn 90+1' straight red VAR"},
+    {"id": "05", "match": "Crystal Palace - AFC Bournemouth", "ft": [0, 2], "ht": [0, 0], "xg": [0.77, 2.13], "corners": [3, 7], "yellows": [4, 2], "reds": [0, 0], "note": "55' offside goal disallowed, 90+2' pen"},
+    {"id": "06", "match": "Aston Villa - Liverpool", "ft": [2, 5], "ht": [2, 1], "xg": [1.98, 2.67], "corners": [9, 5], "yellows": [2, 2], "reds": [1, 0], "note": "McGinn 26' pen, Mings 40' red"},
+    {"id": "07", "match": "Ipswich Town - Chelsea", "ft": [0, 4], "ht": [0, 1], "xg": [0.26, 1.57], "corners": [1, 8], "yellows": [2, 2], "reds": [0, 0]},
+    {"id": "08", "match": "Estoril - FC Alverca", "ft": [1, 1], "ht": [1, 0], "xg": [1.36, 1.30], "corners": [5, 5], "yellows": [1, 1], "reds": [0, 0]}
+  ],
+  "conditional_markers": [
+    {"id": "R31-01", "conditional": "UNSCORED_F00_SIGN_UNVERIFIED", "official": "PENDING", "attribution": ["C", "D"]},
+    {"id": "R31-02", "conditional": "L", "official": "PENDING", "attribution": ["A", "B"]},
+    {"id": "R31-03", "conditional": "L", "official": "PENDING", "attribution": ["B", "E"]},
+    {"id": "R31-04", "conditional": "L", "official": "PENDING", "attribution": ["A", "B"]},
+    {"id": "R31-05", "conditional": "L", "official": "PENDING", "attribution": ["E", "A"]},
+    {"id": "R31-06", "conditional": "L", "official": "PENDING", "attribution": ["A", "E"]},
+    {"id": "R31-07", "conditional": "W", "official": "PENDING", "attribution": ["E"]},
+    {"id": "R31-08", "conditional": "P", "official": "PENDING", "attribution": ["E"]}
+  ],
+  "conditional_summary": {
+    "valid_scored_n": 7,
+    "w": 1,
+    "hw": 0,
+    "p": 1,
+    "hl": 0,
+    "l": 5,
+    "unscored_disputed": 1,
+    "groups": {
+      "RG31-01": ["L", "L", "L"],
+      "RG31-02": ["W", "L", "L"]
+    }
+  },
+  "batch_mae": {
+    "goals_all_8": {"tot_season": 1.298, "tot_venue": 1.430, "tot_o1": 1.188, "mgn_season": 1.535, "mgn_venue": 1.580, "mgn_o1": 1.312},
+    "corners_all_8": {"tot_ref": 3.020, "tot_o1": 2.750},
+    "corners_epl_7": {"tot_season": 3.386, "tot_venue": 3.650, "tot_o1": 3.071, "mgn_season": 3.957, "mgn_o1": 3.893},
+    "corners_epl_6_excl_04": {"tot_season": 2.283, "tot_o1": 2.000},
+    "yellows_epl_7_isolated": {"tot_all_cards": 1.586, "tot_fotmob_pure_y": 1.277, "tot_o1": 1.357, "mgn_all_cards": 1.057, "mgn_fotmob_pure_y": 0.907}
+  }
+}

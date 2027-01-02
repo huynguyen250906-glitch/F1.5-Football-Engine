@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "sport": "football",
+  "engine": "F1.5",
+  "checkpoint_id": "CP-M01-2027-01-02",
+  "date_ict": "2027-01-02",
+  "milestone": "M01",
+  "grade": "U",
+  "weights_changed": false,
+  "fitted": false,
+  "calibrated": false,
+  "validated": false,
+  "prediction_ready": false,
+  "batches": {
+    "last_active_engine_revision": "Batch 008",
+    "legacy_batches_since_008": 8,
+    "new_manual_o1_batches": 5,
+    "total_batches_since_008": 13,
+    "new_batch_dates": [
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31"
+    ]
+  },
+  "progress_toward_100_matches": {
+    "diagnostic_matches_completed": 27,
+    "target_matches": 100,
+    "primary_matches": 0,
+    "verified_official_settlements": 0,
+    "duplicate_matches_counted": 0
+  },
+  "batch_2026_12_31_summary": {
+    "fixtures": 8,
+    "epl": 7,
+    "primeira_liga": 1,
+    "conditional_valid_markers": "1W-1P-5L",
+    "unscored_quarantined_markers": 1,
+    "quarantined_ids": ["R31-01 (F00_SIGN_UNVERIFIED)"],
+    "groups": {
+      "RG31-01": ["L", "L", "L"],
+      "RG31-02": ["W", "L", "L"]
+    }
+  },
+  "audit_status": {
+    "main_branch_immutable": true,
+    "main_commit": "67a00dc4cedc0f5042ec3014b39880059e841498",
+    "review_branch": "review/f15-milestone-m01",
+    "draft_pr_number": 1,
+    "js_tests_passed": "11/11",
+    "python_tests_passed": "60/60",
+    "review_journal_events": 28
+  },
+  "open_blockers": [
+    "LR-03: 27/27 diagnostic fixtures missing verified official pre-lock XI",
+    "LR-10: 0/27 verified official settlements; 2nd-yellow red-card disputes open",
+    "Pipeline live collectors (HAR/PLAY) unverified; 50/25/25 odds weighting inactive"
+  ],
+  "next_cadence": {
+    "next_checkpoint_trigger": "M01 + 5 batches OR +25 new matches (match 52/100), whichever comes first",
+    "next_engine_revision_milestone": "M02 at M01 + 10 to 15 batches (requires owner approval)"
+  }
+}
