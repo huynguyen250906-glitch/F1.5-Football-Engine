@@ -2,7 +2,7 @@
   "schema": 1,
   "engine": "F1.5",
   "milestone": "M01",
-  "scope": "REVIEW_ONLY_M01_CLOSEOUT_AUDIT",
+  "scope": "REVIEW_ONLY_M01_FINAL_CLOSEOUT_AUDIT",
   "grade": "U",
   "weights_changed": false,
   "primary_count_added": 0,
@@ -20,13 +20,13 @@
     "all_invariants_valid": true
   },
   "modules_verified": {
-    "count": 8,
-    "total": 8,
+    "count": 11,
+    "total": 11,
     "all_present": true
   },
   "artifacts_verified": {
-    "count": 4,
-    "total": 4,
+    "count": 7,
+    "total": 7,
     "all_present": true
   },
   "artifact_invariants": {
@@ -35,13 +35,22 @@
     "policy_primary_count_zero": true,
     "g_bench_grade_U": true,
     "g_ablation_grade_U": true,
-    "cy_bench_grade_U": true
+    "cy_bench_grade_U": true,
+    "multibatch_replay_grade_U": true,
+    "dixon_coles_900_grade_U": true,
+    "ah_quarter_line_900_grade_U": true
   },
   "g_c_y_summary": {
     "g_model_multiseason_holdout_n": 900,
     "g_model_baseline_ece": 0.058185,
     "g_model_m01_decoupled_ece": 0.028202,
     "g_model_m01_decoupled_brier": 0.241721,
+    "dixon_coles_best_rho": -0.08,
+    "dixon_coles_beats_baseline_1x2": true,
+    "ah_quarter_line_all_5_beat_baseline": true,
+    "five_batch_replay_fixtures": 27,
+    "five_batch_c_nb2_beats_poisson": true,
+    "five_batch_y_nb2_beats_poisson": true,
     "c_model_n": 8,
     "c_model_nb2_beats_poisson_log_loss": true,
     "y_model_n": 7,

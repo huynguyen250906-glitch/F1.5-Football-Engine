@@ -1,9 +1,10 @@
-"""F1.5 Milestone M01 — Closeout & Governance Readiness Audit (REVIEW_ONLY).
+"""F1.5 Milestone M01 — Final Closeout & Governance Readiness Audit (REVIEW_ONLY).
 
 Verifies cryptographic integrity of hash-pinned files (manifest.json SHA-256 & STATE.json
 git blob SHA-1), confirms F1.5 invariants (Grade U, weights_changed=false, primary_count=0,
-no_paid_odds_api=true), and consolidates G -> C -> Y M01 benchmark artifacts into a single
-machine-verifiable closeout report.
+no_paid_odds_api=true), and consolidates all 11 M01 modules and 7 M01 benchmark/audit
+artifacts (G -> C -> Y, 5-batch 27-match replay, Dixon-Coles 900, AH/Quarter-Line 900)
+into a single machine-verifiable closeout report.
 
 Status: REVIEW_ONLY; never mutates STATE.json, MASTER.md, OPERATING_PROTOCOL.md, or main.
 """
@@ -25,6 +26,9 @@ REQUIRED_M01_MODULES = [
     "engine/gmodel_m01_benchmark.py",
     "engine/gmodel_m01_ablation.py",
     "engine/cy_m01_benchmark.py",
+    "engine/f15_m01_multibatch_replay.py",
+    "engine/gmodel_m01_dixon_coles.py",
+    "engine/f15_m01_ah_pricing.py",
 ]
 
 REQUIRED_M01_ARTIFACTS = [
@@ -32,6 +36,9 @@ REQUIRED_M01_ARTIFACTS = [
     "data/quality-review/2027-01-02-gmodel-m01-chronological-benchmark.json",
     "data/quality-review/2027-01-02-gmodel-m01-multiseason-ablation.json",
     "data/quality-review/2027-01-02-cy-m01-benchmark.json",
+    "data/quality-review/2027-01-02-m01-5batch-longitudinal-replay.json",
+    "data/quality-review/2027-01-02-gmodel-m01-dixon-coles-900.json",
+    "data/quality-review/2027-01-02-m01-ah-quarter-line-900.json",
 ]
 
 
@@ -124,6 +131,19 @@ def run_m01_closeout_audit(repo_root: Path) -> Dict[str, Any]:
     cy_bench = json.loads(
         (repo_root / "data/quality-review/2027-01-02-cy-m01-benchmark.json").read_text(encoding="utf-8")
     )
+    mb_replay = json.loads(
+        (repo_root / "data/quality-review/2027-01-02-m01-5batch-longitudinal-replay.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    dc_900 = json.loads(
+        (repo_root / "data/quality-review/2027-01-02-gmodel-m01-dixon-coles-900.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    ah_900 = json.loads(
+        (repo_root / "data/quality-review/2027-01-02-m01-ah-quarter-line-900.json").read_text(encoding="utf-8")
+    )
 
     artifact_invariants = {
         "policy_grade_U": policy.get("active_grade") == "U",
@@ -132,6 +152,9 @@ def run_m01_closeout_audit(repo_root: Path) -> Dict[str, Any]:
         "g_bench_grade_U": g_bench.get("grade") == "U" and g_bench.get("weights_changed") is False,
         "g_ablation_grade_U": g_ablation.get("grade") == "U" and g_ablation.get("weights_changed") is False,
         "cy_bench_grade_U": cy_bench.get("grade") == "U" and cy_bench.get("weights_changed") is False,
+        "multibatch_replay_grade_U": mb_replay.get("grade") == "U" and mb_replay.get("weights_changed") is False,
+        "dixon_coles_900_grade_U": dc_900.get("grade") == "U" and dc_900.get("weights_changed") is False,
+        "ah_quarter_line_900_grade_U": ah_900.get("grade") == "U" and ah_900.get("weights_changed") is False,
     }
 
     all_gates_passed = (
@@ -151,7 +174,7 @@ def run_m01_closeout_audit(repo_root: Path) -> Dict[str, Any]:
         "schema": 1,
         "engine": "F1.5",
         "milestone": "M01",
-        "scope": "REVIEW_ONLY_M01_CLOSEOUT_AUDIT",
+        "scope": "REVIEW_ONLY_M01_FINAL_CLOSEOUT_AUDIT",
         "grade": "U",
         "weights_changed": False,
         "primary_count_added": 0,
@@ -184,6 +207,16 @@ def run_m01_closeout_audit(repo_root: Path) -> Dict[str, Any]:
             "g_model_baseline_ece": pooled.get("baseline_unshrunk_venue", {}).get("ece_o25"),
             "g_model_m01_decoupled_ece": pooled.get("m01_decoupled_att_def", {}).get("ece_o25"),
             "g_model_m01_decoupled_brier": pooled.get("m01_decoupled_att_def", {}).get("brier_o25"),
+            "dixon_coles_best_rho": dc_900.get("best_rho_by_1x2_log_loss"),
+            "dixon_coles_beats_baseline_1x2": dc_900.get("m01_beats_baseline_1x2_log_loss"),
+            "ah_quarter_line_all_5_beat_baseline": ah_900.get("all_5_markets_beat_baseline_log_loss"),
+            "five_batch_replay_fixtures": mb_replay.get("total_fixtures"),
+            "five_batch_c_nb2_beats_poisson": mb_replay.get("pooled_c_model_corners", {}).get(
+                "nb2_beats_poisson_log_loss"
+            ),
+            "five_batch_y_nb2_beats_poisson": mb_replay.get("pooled_y_model_yellow_cards", {}).get(
+                "nb2_beats_poisson_log_loss"
+            ),
             "c_model_n": c_metrics.get("n_fixtures"),
             "c_model_nb2_beats_poisson_log_loss": c_metrics.get("nb2_beats_poisson_log_loss"),
             "y_model_n": y_metrics.get("n_fixtures"),
