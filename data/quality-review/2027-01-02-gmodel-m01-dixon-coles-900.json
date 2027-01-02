@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "engine": "F1.5",
+  "milestone": "M01",
+  "scope": "REVIEW_ONLY_DIXON_COLES_900_BENCHMARK",
+  "grade": "U",
+  "weights_changed": false,
+  "primary_count_added": 0,
+  "total_holdout_matches": 900,
+  "actual_draw_rate": 0.2467,
+  "baseline_unshrunk_poisson": {
+    "rho": 0.0,
+    "brier_1x2": 0.610706,
+    "log_loss_1x2": 1.019876,
+    "pred_draw_rate": 0.2347,
+    "actual_draw_rate": 0.2467,
+    "draw_cal_gap": -0.012,
+    "brier_o25": 0.247216,
+    "log_loss_o25": 0.687716,
+    "ece_o25": 0.058184
+  },
+  "m01_decoupled_dixon_coles_sweep": [
+    {
+      "rho": 0.0,
+      "brier_1x2": 0.608205,
+      "log_loss_1x2": 1.015158,
+      "pred_draw_rate": 0.2256,
+      "actual_draw_rate": 0.2467,
+      "draw_cal_gap": -0.0211,
+      "brier_o25": 0.241721,
+      "log_loss_o25": 0.676364,
+      "ece_o25": 0.028205
+    },
+    {
+      "rho": -0.05,
+      "brier_1x2": 0.607745,
+      "log_loss_1x2": 1.014392,
+      "pred_draw_rate": 0.2361,
+      "actual_draw_rate": 0.2467,
+      "draw_cal_gap": -0.0106,
+      "brier_o25": 0.241721,
+      "log_loss_o25": 0.676364,
+      "ece_o25": 0.028205
+    },
+    {
+      "rho": -0.08,
+      "brier_1x2": 0.607629,
+      "log_loss_1x2": 1.014258,
+      "pred_draw_rate": 0.2423,
+      "actual_draw_rate": 0.2467,
+      "draw_cal_gap": -0.0044,
+      "brier_o25": 0.241721,
+      "log_loss_o25": 0.676364,
+      "ece_o25": 0.028205
+    },
+    {
+      "rho": -0.1,
+      "brier_1x2": 0.607618,
+      "log_loss_1x2": 1.014299,
+      "pred_draw_rate": 0.2465,
+      "actual_draw_rate": 0.2467,
+      "draw_cal_gap": -0.0002,
+      "brier_o25": 0.241721,
+      "log_loss_o25": 0.676364,
+      "ece_o25": 0.028205
+    },
+    {
+      "rho": -0.13,
+      "brier_1x2": 0.607703,
+      "log_loss_1x2": 1.014554,
+      "pred_draw_rate": 0.2528,
+      "actual_draw_rate": 0.2467,
+      "draw_cal_gap": 0.0061,
+      "brier_o25": 0.241721,
+      "log_loss_o25": 0.676364,
+      "ece_o25": 0.028205
+    }
+  ],
+  "best_rho_by_1x2_log_loss": -0.08,
+  "m01_beats_baseline_1x2_log_loss": true,
+  "m01_beats_baseline_1x2_brier": true
+}
